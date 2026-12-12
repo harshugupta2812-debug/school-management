@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard — Evergreen Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">⚜</div>
+    <div class="brand-text">
+      <div class="name">Evergreen Academy</div>
+      <div class="role">Student Portal</div>
+    </div>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar">RA</div>
+    <div>
+      <div class="user-name">Riya Arora</div>
+      <div class="user-id">STU-2024-042 · Class X-B</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Main</div>
+    <div class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+    </div>
+    <div class="nav-item" data-page="timetable">
+      <span class="nav-icon">📅</span><span class="nav-label">Timetable</span>
+    </div>
+    <div class="nav-item" data-page="attendance">
+      <span class="nav-icon">✅</span><span class="nav-label">Attendance</span>
+    </div>
+    <div class="nav-item" data-page="grades">
+      <span class="nav-icon">📊</span><span class="nav-label">Grades & Results</span>
+    </div>
+    <div class="nav-item" data-page="homework">
+      <span class="nav-icon">📝</span><span class="nav-label">Homework</span><span class="nav-badge">3</span>
+    </div>
+    <div class="nav-item" data-page="exams">
+      <span class="nav-icon">📋</span><span class="nav-label">Exam Schedule</span>
+    </div>
+
+    <div class="nav-section-title">Resources</div>
+    <div class="nav-item" data-page="library">
+      <span class="nav-icon">📚</span><span class="nav-label">Library</span>
+    </div>
+    <div class="nav-item" data-page="materials">
+      <span class="nav-icon">📁</span><span class="nav-label">Study Materials</span>
+    </div>
+    <div class="nav-item" data-page="elearning">
+      <span class="nav-icon">💻</span><span class="nav-label">E-Learning</span>
+    </div>
+
+    <div class="nav-section-title">School Life</div>
+    <div class="nav-item" data-page="activities">
+      <span class="nav-icon">🎭</span><span class="nav-label">Activities & Clubs</span>
+    </div>
+    <div class="nav-item" data-page="events">
+      <span class="nav-icon">🎉</span><span class="nav-label">Events</span>
+    </div>
+    <div class="nav-item" data-page="transport">
+      <span class="nav-icon">🚌</span><span class="nav-label">Transport</span>
+    </div>
+    <div class="nav-item" data-page="health">
+      <span class="nav-icon">🏥</span><span class="nav-label">Health Records</span>
+    </div>
+
+    <div class="nav-section-title">Communication</div>
+    <div class="nav-item" data-page="messages">
+      <span class="nav-icon">💬</span><span class="nav-label">Messages</span><span class="nav-badge">2</span>
+    </div>
+    <div class="nav-item" data-page="notices">
+      <span class="nav-icon">📢</span><span class="nav-label">Notices</span>
+    </div>
+
+    <div class="nav-section-title">Account</div>
+    <div class="nav-item" data-page="fees">
+      <span class="nav-icon">💰</span><span class="nav-label">Fee Details</span>
+    </div>
+    <div class="nav-item" data-page="profile">
+      <span class="nav-icon">👤</span><span class="nav-label">My Profile</span>
+    </div>
+  </nav>
+  <div class="sidebar-bottom">
+    <a href="login.html"><button class="logout-btn">🚪 Sign Out</button></a>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2 id="page-title">Dashboard</h2>
+      <div class="breadcrumb" id="page-breadcrumb">Dashboard / Overview</div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-action" onclick="showToast('Search coming soon','info')">🔍</button>
+      <button class="topbar-action" style="position:relative;" onclick="showToast('2 new messages','info')">
+        🔔<span class="notif-dot"></span>
+      </button>
+      <div class="topbar-profile">
+        <div class="avatar">RA</div>
+        <div>
+          <div class="profile-name">Riya Arora</div>
+          <div class="profile-role">Class X-B · Roll 15</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="dash-page" id="page-dashboard">
+      <div class="page-title animate">
+        <h1>Good Morning, Riya! 👋</h1>
+        <p>Here's your academic overview for today — Tuesday, Feb 18, 2025</p>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="grid-4 mb-24">
+        <div class="stat-card animate delay-1">
+          <div class="stat-icon" style="background:#e0f2fe;">📊</div>
+          <div class="stat-body">
+            <div class="stat-value">86.4%</div>
+            <div class="stat-label">Overall Average</div>
+            <div class="stat-change up">↑ 2.1% this term</div>
+          </div>
+        </div>
+        <div class="stat-card animate delay-2">
+          <div class="stat-icon" style="background:#dcfce7;">✅</div>
+          <div class="stat-body">
+            <div class="stat-value">92%</div>
+            <div class="stat-label">Attendance</div>
+            <div class="stat-change up">↑ Good standing</div>
+          </div>
+        </div>
+        <div class="stat-card animate delay-3">
+          <div class="stat-icon" style="background:#fef3c7;">📝</div>
+          <div class="stat-body">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Pending Homework</div>
+            <div class="stat-change down">Due this week</div>
+          </div>
+        </div>
+        <div class="stat-card animate delay-4">
+          <div class="stat-icon" style="background:#fce7f3;">🏆</div>
+          <div class="stat-body">
+            <div class="stat-value">8th</div>
+            <div class="stat-label">Class Rank</div>
+            <div class="stat-change up">↑ Improved by 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- TODAY'S SCHEDULE -->
+        <div class="card animate">
+          <div class="card-header">
+            <h3>📅 Today's Schedule</h3>
+            <span class="badge badge-info">Tuesday</span>
+          </div>
+          <div class="card-body">
+            <div class="schedule-item">
+              <div class="sched-time">8:00 – 8:45</div>
+              <div class="sched-info"><div class="sched-subject">Mathematics</div><div class="sched-room">Room 201 · Mr. Sharma</div></div>
+              <span class="badge badge-info sched-tag">Now</span>
+            </div>
+            <div class="schedule-item">
+              <div class="sched-time">8:45 – 9:30</div>
+              <div class="sched-info"><div class="sched-subject">English Literature</div><div class="sched-room">Room 105 · Ms. Patel</div></div>
+            </div>
+            <div class="schedule-item">
+              <div class="sched-time">9:30 – 10:15</div>
+              <div class="sched-info"><div class="sched-subject">Science (Physics)</div><div class="sched-room">Lab 3 · Dr. Kumar</div></div>
+            </div>
+            <div class="schedule-item">
+              <div class="sched-time">10:15 – 10:30</div>
+              <div class="sched-info"><div class="sched-subject">Break</div><div class="sched-room">—</div></div>
+              <span class="badge badge-gold sched-tag">Break</span>
+            </div>
+            <div class="schedule-item">
+              <div class="sched-time">10:30 – 11:15</div>
+              <div class="sched-info"><div class="sched-subject">Social Science</div><div class="sched-room">Room 302 · Ms. Gupta</div></div>
+            </div>
+            <div class="schedule-item">
+              <div class="sched-time">11:15 – 12:00</div>
+              <div class="sched-info"><div class="sched-subject">Hindi</div><div class="sched-room">Room 108 · Mr. Verma</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+          <!-- SUBJECT PERFORMANCE -->
+          <div class="card animate mb-24">
+            <div class="card-header"><h3>📊 Subject Performance</h3></div>
+            <div class="card-body">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                  <div class="flex-between mb-4"><span class="text-sm fw-600">Mathematics</span><span class="text-sm text-muted">92/100</span></div>
+                  <div class="progress"><div class="progress-bar" style="width:92%"></div></div>
+                </div>
+                <div>
+                  <div class="flex-between mb-4"><span class="text-sm fw-600">Science</span><span class="text-sm text-muted">88/100</span></div>
+                  <div class="progress"><div class="progress-bar navy" style="width:88%"></div></div>
+                </div>
+                <div>
+                  <div class="flex-between mb-4"><span class="text-sm fw-600">English</span><span class="text-sm text-muted">85/100</span></div>
+                  <div class="progress"><div class="progress-bar success" style="width:85%"></div></div>
+                </div>
+                <div>
+                  <div class="flex-between mb-4"><span class="text-sm fw-600">Social Science</span><span class="text-sm text-muted">79/100</span></div>
+                  <div class="progress"><div class="progress-bar" style="width:79%;background:var(--warning)"></div></div>
+                </div>
+                <div>
+                  <div class="flex-between mb-4"><span class="text-sm fw-600">Hindi</span><span class="text-sm text-muted">84/100</span></div>
+                  <div class="progress"><div class="progress-bar" style="width:84%;background:#8b5cf6"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- UPCOMING HOMEWORK -->
+          <div class="card animate">
+            <div class="card-header"><h3>📝 Pending Homework</h3><button class="btn btn-gold btn-sm" onclick="document.querySelector('[data-page=homework]').click()">View All</button></div>
+            <div class="card-body">
+              <div class="announcement-item">
+                <div class="ann-dot" style="background:var(--danger)"></div>
+                <div class="ann-body">
+                  <div class="ann-title">Math — Chapter 5 Exercises</div>
+                  <div class="ann-meta">Due: Tomorrow · Mr. Sharma</div>
+                </div>
+              </div>
+              <div class="announcement-item">
+                <div class="ann-dot" style="background:var(--warning)"></div>
+                <div class="ann-body">
+                  <div class="ann-title">English Essay — My Favourite Book</div>
+                  <div class="ann-meta">Due: Feb 21 · Ms. Patel</div>
+                </div>
+              </div>
+              <div class="announcement-item">
+                <div class="ann-dot" style="background:var(--info)"></div>
+                <div class="ann-body">
+                  <div class="ann-title">Science Lab Report — Experiment 3</div>
+                  <div class="ann-meta">Due: Feb 23 · Dr. Kumar</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANNOUNCEMENTS + CALENDAR -->
+      <div class="grid-2 mt-24">
+        <div class="card">
+          <div class="card-header"><h3>📢 School Announcements</h3></div>
+          <div class="card-body">
+            <div class="announcement-item">
+              <div class="ann-dot" style="background:var(--danger)"></div>
+              <div class="ann-body">
+                <div class="ann-title">Mid-Term Exams Schedule Released</div>
+                <div class="ann-meta">Admin · Feb 15, 2025</div>
+                <div class="ann-text">Exams will be held from March 10–20. Check the exam section for detailed timetable.</div>
+              </div>
+            </div>
+            <div class="announcement-item">
+              <div class="ann-dot" style="background:var(--success)"></div>
+              <div class="ann-body">
+                <div class="ann-title">Annual Day — Registrations Open</div>
+                <div class="ann-meta">Activities Dept · Feb 12, 2025</div>
+                <div class="ann-text">Register for cultural performances, competitions, and volunteer roles by Feb 25.</div>
+              </div>
+            </div>
+            <div class="announcement-item">
+              <div class="ann-dot" style="background:var(--info)"></div>
+              <div class="ann-body">
+                <div class="ann-title">Library New Arrivals — 120 Books Added</div>
+                <div class="ann-meta">Library · Feb 10, 2025</div>
+                <div class="ann-text">Visit the library or check the online catalog for newly added titles.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>📆 Calendar</h3></div>
+          <div class="card-body">
+            <div id="mini-cal-dashboard"></div>
+            <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:10px;height:10px;border-radius:50%;background:var(--gold)"></div> Today</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:10px;height:10px;border-radius:50%;background:#e0f2fe"></div> Events</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:10px;height:10px;border-radius:50%;background:#fee2e2"></div> Holidays</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TIMETABLE ═══ -->
+    <div class="dash-page" id="page-timetable" style="display:none;">
+      <div class="page-title"><h1>📅 Weekly Timetable</h1><p>Class X-B · Academic Year 2024–25</p></div>
+      <div class="card">
+        <div class="card-body" style="overflow-x:auto;">
+          <table class="timetable">
+            <thead>
+              <tr>
+                <th>Period</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="period">8:00–8:45</td>
+                <td class="subject-cell math"><div class="sub-name">Mathematics</div><div class="sub-teacher">Mr. Sharma</div></td>
+                <td class="subject-cell math"><div class="sub-name">Mathematics</div><div class="sub-teacher">Mr. Sharma</div></td>
+                <td class="subject-cell english"><div class="sub-name">English</div><div class="sub-teacher">Ms. Patel</div></td>
+                <td class="subject-cell science"><div class="sub-name">Science</div><div class="sub-teacher">Dr. Kumar</div></td>
+                <td class="subject-cell history"><div class="sub-name">Social Sci.</div><div class="sub-teacher">Ms. Gupta</div></td>
+                <td class="subject-cell math"><div class="sub-name">Mathematics</div><div class="sub-teacher">Mr. Sharma</div></td>
+              </tr>
+              <tr>
+                <td class="period">8:45–9:30</td>
+                <td class="subject-cell english"><div class="sub-name">English</div><div class="sub-teacher">Ms. Patel</div></td>
+                <td class="subject-cell english"><div class="sub-name">English</div><div class="sub-teacher">Ms. Patel</div></td>
+                <td class="subject-cell science"><div class="sub-name">Science</div><div class="sub-teacher">Dr. Kumar</div></td>
+                <td class="subject-cell math"><div class="sub-name">Mathematics</div><div class="sub-teacher">Mr. Sharma</div></td>
+                <td class="subject-cell science"><div class="sub-name">Science</div><div class="sub-teacher">Dr. Kumar</div></td>
+                <td class="subject-cell english"><div class="sub-name">English</div><div class="sub-teacher">Ms. Patel</div></td>
+              </tr>
+              <tr>
+                <td class="period">9:30–10:15</td>
+                <td class="subject-cell science"><div class="sub-name">Science</div><div class="sub-teacher">Dr. Kumar</div></td>
+                <td class="subject-cell science"><div class="sub-name">Science</div><div class="sub-teacher">Dr. Kumar</div></td>
+                <td class="subject-cell math"><div class="sub-name">Mathematics</div><div class="sub-teacher">Mr. Sharma</div></td>
+                <td class="subject-cell english"><div class="sub-name">English</div><div class="sub-teacher">Ms. Patel</div></td>
+                <td class="subject-cell math"><div class="sub-name">Mathematics</div><div class="sub-teacher">Mr. Sharma</div></td>
+                <td class="subject-cell science"><div class="sub-name">Science Lab</div><div class="sub-teacher">Dr. Kumar</div></td>
+              </tr>
+              <tr>
+                <td class="period">10:15–10:30</td>
+                <td class="subject-cell break" colspan="6" style="text-align:center;color:var(--muted);">☕ Break</td>
+              </tr>
+              <tr>
+                <td class="period">10:30–11:15</td>
+                <td class="subject-cell history"><div class="sub-name">Social Sci.</div><div class="sub-teacher">Ms. Gupta</div></td>
+                <td class="subject-cell history"><div class="sub-name">Social Sci.</div><div class="sub-teacher">Ms. Gupta</div></td>
+                <td class="subject-cell" style="background:#ede9fe;"><div class="sub-name">Hindi</div><div class="sub-teacher">Mr. Verma</div></td>
+                <td class="subject-cell science"><div class="sub-name">Computer Sci.</div><div class="sub-teacher">Ms. Rao</div></td>
+                <td class="subject-cell english"><div class="sub-name">English</div><div class="sub-teacher">Ms. Patel</div></td>
+                <td class="subject-cell history"><div class="sub-name">Social Sci.</div><div class="sub-teacher">Ms. Gupta</div></td>
+              </tr>
+              <tr>
+                <td class="period">11:15–12:00</td>
+                <td class="subject-cell" style="background:#ede9fe;"><div class="sub-name">Hindi</div><div class="sub-teacher">Mr. Verma</div></td>
+                <td class="subject-cell" style="background:#ede9fe;"><div class="sub-name">Hindi</div><div class="sub-teacher">Mr. Verma</div></td>
+                <td class="subject-cell history"><div class="sub-name">Social Sci.</div><div class="sub-teacher">Ms. Gupta</div></td>
+                <td class="subject-cell" style="background:#ede9fe;"><div class="sub-name">Hindi</div><div class="sub-teacher">Mr. Verma</div></td>
+                <td class="subject-cell" style="background:#dcfce7;"><div class="sub-name">P.E.</div><div class="sub-teacher">Coach Nair</div></td>
+                <td class="subject-cell" style="background:#dcfce7;"><div class="sub-name">Sports</div><div class="sub-teacher">Coach Nair</div></td>
+              </tr>
+              <tr>
+                <td class="period">12:00–12:45</td>
+                <td class="subject-cell science"><div class="sub-name">Computer Sci.</div><div class="sub-teacher">Ms. Rao</div></td>
+                <td class="subject-cell" style="background:#fce7f3;"><div class="sub-name">Art & Craft</div><div class="sub-teacher">Ms. Devi</div></td>
+                <td class="subject-cell science"><div class="sub-name">Computer Sci.</div><div class="sub-teacher">Ms. Rao</div></td>
+                <td class="subject-cell history"><div class="sub-name">Social Sci.</div><div class="sub-teacher">Ms. Gupta</div></td>
+                <td class="subject-cell" style="background:#ede9fe;"><div class="sub-name">Hindi</div><div class="sub-teacher">Mr. Verma</div></td>
+                <td colspan="1" style="background:var(--cream2);text-align:center;color:var(--muted);font-style:italic;">Half Day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:16px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:14px;height:14px;border-radius:3px;background:#e0f2fe"></div>Mathematics</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:14px;height:14px;border-radius:3px;background:#dcfce7"></div>Science / PE</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:14px;height:14px;border-radius:3px;background:#fef9c3"></div>English</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:14px;height:14px;border-radius:3px;background:#fce7f3"></div>Social Sci. / Art</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:14px;height:14px;border-radius:3px;background:#ede9fe"></div>Hindi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ATTENDANCE ═══ -->
+    <div class="dash-page" id="page-attendance" style="display:none;">
+      <div class="page-title"><h1>✅ My Attendance</h1><p>February 2025 · Class X-B</p></div>
+      <div class="grid-4 mb-24">
+        <div class="stat-card"><div class="stat-icon" style="background:#dcfce7;">✅</div><div class="stat-body"><div class="stat-value">92%</div><div class="stat-label">Overall Attendance</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#e0f2fe;">📅</div><div class="stat-body"><div class="stat-value">138</div><div class="stat-label">Days Present</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fee2e2;">❌</div><div class="stat-body"><div class="stat-value">12</div><div class="stat-label">Days Absent</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fef3c7;">🌟</div><div class="stat-body"><div class="stat-value">150</div><div class="stat-label">Total School Days</div></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>📆 February 2025 Attendance</h3></div>
+          <div class="card-body">
+            <div class="att-grid">
+              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">Mo</div>
+              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">Tu</div>
+              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">We</div>
+              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">Th</div>
+              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">Fr</div>
+              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">Sa</div>
+              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">Su</div>
+              <div class="att-day empty"></div>
+              <div class="att-day empty"></div>
+              <div class="att-day empty"></div>
+              <div class="att-day empty"></div>
+              <div class="att-day present">1</div>
+              <div class="att-day present">2</div>
+              <div class="att-day holiday">3</div>
+              <div class="att-day present">4</div>
+              <div class="att-day present">5</div>
+              <div class="att-day present">6</div>
+              <div class="att-day present">7</div>
+              <div class="att-day present">8</div>
+              <div class="att-day present">9</div>
+              <div class="att-day holiday">10</div>
+              <div class="att-day present">11</div>
+              <div class="att-day present">12</div>
+              <div class="att-day absent">13</div>
+              <div class="att-day absent">14</div>
+              <div class="att-day present">15</div>
+              <div class="att-day present">16</div>
+              <div class="att-day holiday">17</div>
+              <div class="att-day present">18</div>
+              <div class="att-day empty">19</div>
+              <div class="att-day empty">20</div>
+              <div class="att-day empty">21</div>
+              <div class="att-day empty">22</div>
+              <div class="att-day empty">23</div>
+              <div class="att-day empty">24</div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:14px;height:14px;border-radius:3px;background:#dcfce7"></div>Present</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:14px;height:14px;border-radius:3px;background:#fee2e2"></div>Absent</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><div style="width:14px;height:14px;border-radius:3px;background:var(--cream2)"></div>Holiday</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>📋 Absence Records</h3></div>
+          <div class="card-body">
+            <table class="table">
+              <thead><tr><th>Date</th><th>Day</th><th>Reason</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Feb 13</td><td>Thursday</td><td>Fever</td><td><span class="badge badge-warning">Medical</span></td></tr>
+                <tr><td>Feb 14</td><td>Friday</td><td>Fever (cont.)</td><td><span class="badge badge-warning">Medical</span></td></tr>
+                <tr><td>Jan 22</td><td>Wednesday</td><td>Family Event</td><td><span class="badge badge-info">Excused</span></td></tr>
+                <tr><td>Jan 9</td><td>Thursday</td><td>—</td><td><span class="badge badge-danger">Unexcused</span></td></tr>
+              </tbody>
+            </table>
+            <div class="alert alert-warning mt-16">
+              <span>⚠</span>
+              <div>Attendance below 95% requires a leave application. Please submit medical certificates for medical absences.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ GRADES ═══ -->
+    <div class="dash-page" id="page-grades" style="display:none;">
+      <div class="page-title"><h1>📊 Grades & Results</h1><p>Class X-B · Academic Year 2024–25</p></div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="term1">Term 1</button>
+        <button class="tab-btn" data-tab="term2">Term 2 (Current)</button>
+        <button class="tab-btn" data-tab="practicals">Practicals</button>
+      </div>
+      <div data-tab-content="term1" class="tab-content active" data-tab-container>
+        <div class="card">
+          <div class="card-header"><h3>Term 1 Report Card</h3><span class="badge badge-success">Completed</span></div>
+          <div class="card-body">
+            <table class="table">
+              <thead><tr><th>Subject</th><th>FA1 (10)</th><th>FA2 (10)</th><th>SA1 (80)</th><th>Total (100)</th><th>Grade</th><th>Rank</th></tr></thead>
+              <tbody>
+                <tr><td class="fw-600">Mathematics</td><td>9</td><td>8</td><td>75</td><td><strong>92</strong></td><td><span class="badge badge-success">A1</span></td><td>3rd</td></tr>
+                <tr><td class="fw-600">Science</td><td>8</td><td>9</td><td>71</td><td><strong>88</strong></td><td><span class="badge badge-success">A1</span></td><td>5th</td></tr>
+                <tr><td class="fw-600">English</td><td>8</td><td>8</td><td>69</td><td><strong>85</strong></td><td><span class="badge badge-success">A2</span></td><td>7th</td></tr>
+                <tr><td class="fw-600">Social Science</td><td>7</td><td>7</td><td>65</td><td><strong>79</strong></td><td><span class="badge badge-warning">B1</span></td><td>12th</td></tr>
+                <tr><td class="fw-600">Hindi</td><td>8</td><td>8</td><td>68</td><td><strong>84</strong></td><td><span class="badge badge-success">A2</span></td><td>6th</td></tr>
+                <tr style="background:var(--cream2);"><td class="fw-600">Computer Sci.</td><td>9</td><td>9</td><td>73</td><td><strong>91</strong></td><td><span class="badge badge-success">A1</span></td><td>2nd</td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:16px;padding:16px;background:var(--cream);border-radius:10px;display:flex;align-items:center;justify-content:space-between;">
+              <div><div class="fw-600">Overall: 519 / 600</div><div class="text-muted text-sm">Percentage: 86.5%  ·  Grade: A1  ·  Rank: 8th in class</div></div>
+              <button class="btn btn-gold btn-sm" onclick="showToast('Report card downloaded!','success')">⬇ Download PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-tab-content="term2" class="tab-content" data-tab-container style="display:none">
+        <div class="alert alert-info"><span>ℹ</span><div>Term 2 is currently in progress. Showing available marks only.</div></div>
+        <div class="card">
+          <div class="card-body">
+            <table class="table">
+              <thead><tr><th>Subject</th><th>FA3 (10)</th><th>FA4 (10)</th><th>SA2 Status</th></tr></thead>
+              <tbody>
+                <tr><td class="fw-600">Mathematics</td><td>9</td><td>—</td><td><span class="badge badge-info">Upcoming Mar 10</span></td></tr>
+                <tr><td class="fw-600">Science</td><td>8</td><td>—</td><td><span class="badge badge-info">Upcoming Mar 12</span></td></tr>
+                <tr><td class="fw-600">English</td><td>7</td><td>—</td><td><span class="badge badge-info">Upcoming Mar 14</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div data-tab-content="practicals" class="tab-content" data-tab-container style="display:none">
+        <div class="card">
+          <div class="card-body">
+            <table class="table">
+              <thead><tr><th>Subject</th><th>Practical (30)</th><th>Internal (20)</th><th>Total (50)</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="fw-600">Science</td><td>27</td><td>18</td><td><strong>45</strong></td><td><span class="badge badge-success">Completed</span></td></tr>
+                <tr><td class="fw-600">Computer Sci.</td><td>28</td><td>19</td><td><strong>47</strong></td><td><span class="badge badge-success">Completed</span></td></tr>
+                <tr><td class="fw-600">Hindi</td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-warning">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ HOMEWORK ═══ -->
+    <div class="dash-page" id="page-homework" style="display:none;">
+      <div class="page-title"><h1>📝 Homework</h1><p>Track and submit your assignments</p></div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="hw-pending">Pending (3)</button>
+        <button class="tab-btn" data-tab="hw-submitted">Submitted</button>
+        <button class="tab-btn" data-tab="hw-graded">Graded</button>
+      </div>
+      <div data-tab-content="hw-pending" class="tab-content active" data-tab-container>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card" style="border-left:4px solid var(--danger);">
+            <div class="card-body">
+              <div class="flex-between">
+                <div><h3>Mathematics — Chapter 5: Polynomials</h3><div class="text-muted text-sm" style="margin-top:4px;">Assigned by Mr. Sharma · Feb 17, 2025</div></div>
+                <span class="badge badge-danger">Due Tomorrow</span>
+              </div>
+              <p style="margin-top:10px;font-size:14px;color:var(--muted);">Complete exercises 5.1 to 5.4 from NCERT textbook. Show all working steps.</p>
+              <div style="margin-top:14px;display:flex;gap:10px;">
+                <button class="btn btn-primary btn-sm" onclick="showToast('Upload feature coming soon','info')">📎 Submit</button>
+                <button class="btn btn-outline btn-sm" onclick="showToast('Question posted to teacher','success')">❓ Ask Teacher</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="border-left:4px solid var(--warning);">
+            <div class="card-body">
+              <div class="flex-between">
+                <div><h3>English — Essay: My Favourite Book</h3><div class="text-muted text-sm" style="margin-top:4px;">Assigned by Ms. Patel · Feb 16, 2025</div></div>
+                <span class="badge badge-warning">Due Feb 21</span>
+              </div>
+              <p style="margin-top:10px;font-size:14px;color:var(--muted);">Write a 500-word essay on your favourite book. Include author details, summary, and personal reflection.</p>
+              <div style="margin-top:14px;"><button class="btn btn-primary btn-sm" onclick="showToast('Upload feature coming soon','info')">📎 Submit</button></div>
+            </div>
+          </div>
+          <div class="card" style="border-left:4px solid var(--info);">
+            <div class="card-body">
+              <div class="flex-between">
+                <div><h3>Science — Lab Report: Experiment 3</h3><div class="text-muted text-sm" style="margin-top:4px;">Assigned by Dr. Kumar · Feb 15, 2025</div></div>
+                <span class="badge badge-info">Due Feb 23</span>
+              </div>
+              <p style="margin-top:10px;font-size:14px;color:var(--muted);">Write up the lab report for the titration experiment. Follow the format provided in class.</p>
+              <div style="margin-top:14px;"><button class="btn btn-primary btn-sm" onclick="showToast('Upload feature coming soon','info')">📎 Submit</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-tab-content="hw-submitted" class="tab-content" data-tab-container style="display:none">
+        <div class="card"><div class="card-body"><table class="table"><thead><tr><th>Assignment</th><th>Subject</th><th>Submitted</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Social Science Map Work Ch.3</td><td>Social Science</td><td>Feb 14</td><td><span class="badge badge-info">Awaiting Grade</span></td></tr>
+          <tr><td>Hindi Essay — Mera Desh</td><td>Hindi</td><td>Feb 12</td><td><span class="badge badge-info">Awaiting Grade</span></td></tr>
+        </tbody></table></div></div>
+      </div>
+      <div data-tab-content="hw-graded" class="tab-content" data-tab-container style="display:none">
+        <div class="card"><div class="card-body"><table class="table"><thead><tr><th>Assignment</th><th>Subject</th><th>Marks</th><th>Teacher Remarks</th></tr></thead><tbody>
+          <tr><td>Math Exercise 4.1–4.3</td><td>Mathematics</td><td><strong>9/10</strong></td><td>Excellent work! Minor calculation error in Q7.</td></tr>
+          <tr><td>English Reading Comprehension</td><td>English</td><td><strong>8/10</strong></td><td>Good answers, but elaborate on Q4 next time.</td></tr>
+          <tr><td>Science Diagram — Cell Structure</td><td>Science</td><td><strong>10/10</strong></td><td>Perfect! Well labelled and neat.</td></tr>
+        </tbody></table></div></div>
+      </div>
+    </div>
+
+    <!-- ═══ EXAMS ═══ -->
+    <div class="dash-page" id="page-exams" style="display:none;">
+      <div class="page-title"><h1>📋 Exam Schedule</h1><p>Mid-Term Examinations · March 2025</p></div>
+      <div class="alert alert-info mb-24"><span>📢</span><div>Mid-Term exams will be held from March 10–20, 2025. Admit cards will be issued on March 5.</div></div>
+      <div class="card">
+        <div class="card-body">
+          <table class="table">
+            <thead><tr><th>Date</th><th>Day</th><th>Subject</th><th>Time</th><th>Duration</th><th>Room</th><th>Max Marks</th></tr></thead>
+            <tbody>
+              <tr><td>Mar 10</td><td>Monday</td><td class="fw-600">Mathematics</td><td>9:00–12:00</td><td>3 hrs</td><td>Hall A</td><td>80</td></tr>
+              <tr><td>Mar 12</td><td>Wednesday</td><td class="fw-600">Science</td><td>9:00–12:00</td><td>3 hrs</td><td>Hall B</td><td>80</td></tr>
+              <tr><td>Mar 14</td><td>Friday</td><td class="fw-600">English</td><td>9:00–12:00</td><td>3 hrs</td><td>Hall A</td><td>80</td></tr>
+              <tr><td>Mar 17</td><td>Monday</td><td class="fw-600">Social Science</td><td>9:00–12:00</td><td>3 hrs</td><td>Hall C</td><td>80</td></tr>
+              <tr><td>Mar 19</td><td>Wednesday</td><td class="fw-600">Hindi</td><td>9:00–12:00</td><td>3 hrs</td><td>Hall B</td><td>80</td></tr>
+              <tr><td>Mar 20</td><td>Thursday</td><td class="fw-600">Computer Science</td><td>9:00–11:00</td><td>2 hrs</td><td>Computer Lab</td><td>50</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:20px;display:flex;gap:12px;">
+            <button class="btn btn-gold btn-sm" onclick="showToast('Timetable downloaded!','success')">⬇ Download Timetable</button>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Admit card available from March 5','info')">🪪 Download Admit Card</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FEES ═══ -->
+    <div class="dash-page" id="page-fees" style="display:none;">
+      <div class="page-title"><h1>💰 Fee Details</h1></div>
+      <div class="fee-summary mb-24">
+        <div class="fee-stat"><div class="fs-amount text-success">₹42,000</div><div class="fs-label">Paid This Year</div></div>
+        <div class="fee-stat"><div class="fs-amount text-danger">₹8,000</div><div class="fs-label">Outstanding</div></div>
+        <div class="fee-stat"><div class="fs-amount">₹50,000</div><div class="fs-label">Annual Total</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Fee Ledger 2024–25</h3><button class="btn btn-gold btn-sm" onclick="showToast('Redirect to payment gateway...','info')">💳 Pay Now</button></div>
+        <div class="card-body">
+          <table class="table">
+            <thead><tr><th>Quarter</th><th>Description</th><th>Amount</th><th>Due Date</th><th>Paid On</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Q1</td><td>Tuition + Dev. Fee</td><td>₹12,500</td><td>Apr 15</td><td>Apr 10</td><td><span class="badge badge-success">Paid</span></td></tr>
+              <tr><td>Q1</td><td>Transport Fee</td><td>₹3,000</td><td>Apr 15</td><td>Apr 10</td><td><span class="badge badge-success">Paid</span></td></tr>
+              <tr><td>Q2</td><td>Tuition + Dev. Fee</td><td>₹12,500</td><td>Jul 15</td><td>Jul 12</td><td><span class="badge badge-success">Paid</span></td></tr>
+              <tr><td>Q2</td><td>Transport Fee</td><td>₹3,000</td><td>Jul 15</td><td>Jul 12</td><td><span class="badge badge-success">Paid</span></td></tr>
+              <tr><td>Q3</td><td>Tuition + Dev. Fee</td><td>₹12,500</td><td>Oct 15</td><td>Oct 18</td><td><span class="badge badge-warning">Late Paid</span></td></tr>
+              <tr><td>Q3</td><td>Transport Fee</td><td>₹3,000</td><td>Oct 15</td><td>Oct 18</td><td><span class="badge badge-warning">Late Paid</span></td></tr>
+              <tr><td>Q4</td><td>Tuition + Dev. Fee</td><td>₹12,500</td><td>Jan 15</td><td>—</td><td><span class="badge badge-danger">Overdue</span></td></tr>
+              <tr><td>Q4</td><td>Transport Fee</td><td>₹3,000</td><td>Jan 15</td><td>—</td><td><span class="badge badge-danger">Overdue</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROFILE ═══ -->
+    <div class="dash-page" id="page-profile" style="display:none;">
+      <div class="page-title"><h1>👤 My Profile</h1></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-body" style="text-align:center;padding:36px;">
+            <div style="width:90px;height:90px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:var(--navy);margin:0 auto 16px;">RA</div>
+            <h3>Riya Arora</h3>
+            <div class="text-muted text-sm" style="margin-top:4px;">STU-2024-042</div>
+            <span class="badge badge-success" style="margin-top:8px;">Active</span>
+            <div style="margin-top:20px;"><button class="btn btn-outline btn-sm" onclick="showToast('Upload photo feature coming soon','info')">📷 Change Photo</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Personal Information</h3><button class="btn btn-gold btn-sm" onclick="showToast('Profile saved!','success')">✏ Edit</button></div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div><div class="text-xs text-muted mb-4">Full Name</div><div class="fw-600">Riya Arora</div></div>
+              <div><div class="text-xs text-muted mb-4">Date of Birth</div><div class="fw-600">March 14, 2009</div></div>
+              <div><div class="text-xs text-muted mb-4">Class</div><div class="fw-600">X-B</div></div>
+              <div><div class="text-xs text-muted mb-4">Roll Number</div><div class="fw-600">15</div></div>
+              <div><div class="text-xs text-muted mb-4">Admission No.</div><div class="fw-600">ADM-2019-0042</div></div>
+              <div><div class="text-xs text-muted mb-4">Blood Group</div><div class="fw-600">B+</div></div>
+              <div><div class="text-xs text-muted mb-4">Father's Name</div><div class="fw-600">Mr. Ramesh Arora</div></div>
+              <div><div class="text-xs text-muted mb-4">Mother's Name</div><div class="fw-600">Mrs. Sunita Arora</div></div>
+              <div style="grid-column:span 2;"><div class="text-xs text-muted mb-4">Address</div><div class="fw-600">45, Greenway Colony, Sector 12, City — 110045</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERIC PAGES (library, messages, etc.) -->
+    <div class="dash-page" id="page-library" style="display:none;">
+      <div class="page-title"><h1>📚 Library</h1><p>Browse, search, and borrow books</p></div>
+      <div class="alert alert-info"><span>📖</span><div>You currently have <strong>2 books issued</strong>. Return by March 1, 2025 to avoid late fees.</div></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><h3>Currently Issued</h3></div><div class="card-body">
+          <table class="table"><thead><tr><th>Book</th><th>Author</th><th>Issued</th><th>Due</th><th>Status</th></tr></thead><tbody>
+            <tr><td>The Alchemist</td><td>Paulo Coelho</td><td>Feb 5</td><td>Mar 1</td><td><span class="badge badge-success">On Time</span></td></tr>
+            <tr><td>Wings of Fire</td><td>A.P.J. Abdul Kalam</td><td>Feb 10</td><td>Mar 1</td><td><span class="badge badge-success">On Time</span></td></tr>
+          </tbody></table>
+        </div></div>
+        <div class="card"><div class="card-header"><h3>Search Catalog</h3></div><div class="card-body">
+          <div class="form-group"><input type="text" class="form-control" placeholder="Search by title, author or subject..."></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showToast('Search coming soon','info')">🔍 Search</button>
+        </div></div>
+      </div>
+    </div>
+    <div class="dash-page" id="page-messages" style="display:none;">
+      <div class="page-title"><h1>💬 Messages</h1></div>
+      <div class="card"><div class="card-body">
+        <div class="announcement-item"><div class="ann-dot" style="background:var(--danger)"></div><div class="ann-body"><div class="ann-title">Mr. Sharma — Re: Math Doubts</div><div class="ann-meta">Today, 9:15 AM · Unread</div><div class="ann-text">Please come during free period for clarification on Chapter 5...</div></div></div>
+        <div class="announcement-item"><div class="ann-dot" style="background:var(--success)"></div><div class="ann-body"><div class="ann-title">Ms. Patel — Essay Feedback</div><div class="ann-meta">Yesterday · Read</div><div class="ann-text">Great work on your essay! A few grammar improvements needed...</div></div></div>
+      </div></div>
+    </div>
+    <div class="dash-page" id="page-notices" style="display:none;"><div class="page-title"><h1>📢 Notices</h1></div><div class="card"><div class="card-body"><div class="announcement-item"><div class="ann-dot" style="background:var(--danger)"></div><div class="ann-body"><div class="ann-title">Mid-Term Exam Circular</div><div class="ann-meta">Admin · Feb 15, 2025</div><div class="ann-text">Please find attached the examination schedule for Mid-Term 2025.</div></div></div><div class="announcement-item"><div class="ann-dot" style="background:var(--info)"></div><div class="ann-body"><div class="ann-title">Annual Day Rehearsal Schedule</div><div class="ann-meta">Activities · Feb 12, 2025</div><div class="ann-text">Rehearsals to be held every Friday from 3–5 PM starting Feb 22.</div></div></div></div></div></div>
+    <div class="dash-page" id="page-materials" style="display:none;"><div class="page-title"><h1>📁 Study Materials</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Title</th><th>Subject</th><th>Uploaded By</th><th>Date</th><th>Action</th></tr></thead><tbody><tr><td>Chapter 5 Notes — Polynomials</td><td>Mathematics</td><td>Mr. Sharma</td><td>Feb 16</td><td><button class="btn btn-gold btn-sm" onclick="showToast('Downloaded!','success')">⬇</button></td></tr><tr><td>Physics Formula Sheet</td><td>Science</td><td>Dr. Kumar</td><td>Feb 14</td><td><button class="btn btn-gold btn-sm" onclick="showToast('Downloaded!','success')">⬇</button></td></tr><tr><td>English Grammar Guide</td><td>English</td><td>Ms. Patel</td><td>Feb 10</td><td><button class="btn btn-gold btn-sm" onclick="showToast('Downloaded!','success')">⬇</button></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-elearning" style="display:none;"><div class="page-title"><h1>💻 E-Learning</h1></div><div class="alert alert-info"><span>🎥</span><div>Access recorded lectures, interactive quizzes, and practice tests.</div></div><div class="grid-3"><div class="card" style="text-align:center;padding:24px;"><div style="font-size:40px;margin-bottom:12px;">📐</div><h3>Mathematics</h3><div class="text-muted text-sm mt-8">24 Video Lessons</div><button class="btn btn-primary btn-sm mt-16" onclick="showToast('Launching e-learning...','info')">Open Course</button></div><div class="card" style="text-align:center;padding:24px;"><div style="font-size:40px;margin-bottom:12px;">🔬</div><h3>Science</h3><div class="text-muted text-sm mt-8">31 Video Lessons</div><button class="btn btn-primary btn-sm mt-16" onclick="showToast('Launching e-learning...','info')">Open Course</button></div><div class="card" style="text-align:center;padding:24px;"><div style="font-size:40px;margin-bottom:12px;">📖</div><h3>English</h3><div class="text-muted text-sm mt-8">18 Video Lessons</div><button class="btn btn-primary btn-sm mt-16" onclick="showToast('Launching e-learning...','info')">Open Course</button></div></div></div>
+    <div class="dash-page" id="page-activities" style="display:none;"><div class="page-title"><h1>🎭 Activities & Clubs</h1></div><div class="grid-3"><div class="card" style="text-align:center;padding:24px;border-top:4px solid var(--gold);"><div style="font-size:36px;margin-bottom:10px;">🎸</div><h3>Music Club</h3><div class="text-muted text-sm">Enrolled ✓</div><div class="text-sm mt-8">Meets every Wednesday 3–4 PM</div></div><div class="card" style="text-align:center;padding:24px;"><div style="font-size:36px;margin-bottom:10px;">♟</div><h3>Chess Club</h3><div class="text-muted text-sm">Not Enrolled</div><button class="btn btn-outline btn-sm mt-16" onclick="showToast('Enrollment request sent!','success')">Join</button></div><div class="card" style="text-align:center;padding:24px;"><div style="font-size:36px;margin-bottom:10px;">🎨</div><h3>Art Club</h3><div class="text-muted text-sm">Not Enrolled</div><button class="btn btn-outline btn-sm mt-16" onclick="showToast('Enrollment request sent!','success')">Join</button></div></div></div>
+    <div class="dash-page" id="page-events" style="display:none;"><div class="page-title"><h1>🎉 Events</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Status</th></tr></thead><tbody><tr><td class="fw-600">Annual Day 2025</td><td>Feb 28</td><td>School Auditorium</td><td><span class="badge badge-success">Registered</span></td></tr><tr><td class="fw-600">Science Exhibition</td><td>Mar 5</td><td>Science Block</td><td><span class="badge badge-warning">Register</span></td></tr><tr><td class="fw-600">Inter-School Cricket</td><td>Mar 15</td><td>Sports Ground</td><td><span class="badge badge-info">Open</span></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-transport" style="display:none;"><div class="page-title"><h1>🚌 Transport</h1></div><div class="grid-2"><div class="card"><div class="card-header"><h3>My Bus Details</h3></div><div class="card-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;"><div><div class="text-xs text-muted mb-4">Bus Number</div><div class="fw-600">EA-Bus-07</div></div><div><div class="text-xs text-muted mb-4">Route</div><div class="fw-600">Route 4 — Sector 12</div></div><div><div class="text-xs text-muted mb-4">Pickup Stop</div><div class="fw-600">Greenway Colony Gate</div></div><div><div class="text-xs text-muted mb-4">Pickup Time</div><div class="fw-600">7:15 AM</div></div><div><div class="text-xs text-muted mb-4">Driver</div><div class="fw-600">Mr. Rajan Singh</div></div><div><div class="text-xs text-muted mb-4">Contact</div><div class="fw-600">+91 98765 43210</div></div></div></div></div><div class="card"><div class="card-header"><h3>Transport Fee</h3></div><div class="card-body"><div class="fee-stat mb-16" style="background:var(--cream);border-radius:10px;padding:14px;"><div class="fs-amount text-success" style="font-size:1.4rem;">₹12,000</div><div class="fs-label">Annual Transport Fee</div></div><div class="alert alert-success"><span>✓</span><div>Transport fee fully paid for 2024–25</div></div></div></div></div></div>
+    <div class="dash-page" id="page-health" style="display:none;"><div class="page-title"><h1>🏥 Health Records</h1></div><div class="card"><div class="card-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;"><div><div class="text-xs text-muted mb-4">Blood Group</div><div class="fw-600">B+</div></div><div><div class="text-xs text-muted mb-4">Allergies</div><div class="fw-600">None known</div></div><div><div class="text-xs text-muted mb-4">Emergency Contact</div><div class="fw-600">Mrs. Sunita Arora — 98765 43210</div></div><div><div class="text-xs text-muted mb-4">Last Health Checkup</div><div class="fw-600">Sep 12, 2024</div></div></div><h3 style="margin-bottom:14px;">Vaccination Records</h3><table class="table"><thead><tr><th>Vaccine</th><th>Date</th><th>Status</th></tr></thead><tbody><tr><td>COVID-19 (2nd dose)</td><td>Jan 2022</td><td><span class="badge badge-success">Completed</span></td></tr><tr><td>Hepatitis B</td><td>Mar 2019</td><td><span class="badge badge-success">Completed</span></td></tr><tr><td>Annual Flu Shot 2025</td><td>—</td><td><span class="badge badge-warning">Due</span></td></tr></tbody></table></div></div></div>
+
+  </div><!-- /page-content -->
+</main>
+</div><!-- /layout -->
+
+<script src="app.js"></script>
+</body>
+</html>

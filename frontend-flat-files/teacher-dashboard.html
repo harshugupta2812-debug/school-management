@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard — Evergreen Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">⚜</div>
+    <div class="brand-text">
+      <div class="name">Evergreen Academy</div>
+      <div class="role" style="color:#86efac;">Teacher Portal</div>
+    </div>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar" style="background:#22863a;color:white;">RS</div>
+    <div>
+      <div class="user-name">Mr. Rahul Sharma</div>
+      <div class="user-id">TCH-2020-015 · Mathematics</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Overview</div>
+    <div class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></div>
+    <div class="nav-item" data-page="myclasses"><span class="nav-icon">🏫</span><span class="nav-label">My Classes</span></div>
+    <div class="nav-item" data-page="schedule"><span class="nav-icon">📅</span><span class="nav-label">My Schedule</span></div>
+
+    <div class="nav-section-title">Academics</div>
+    <div class="nav-item" data-page="attendance"><span class="nav-icon">✅</span><span class="nav-label">Mark Attendance</span></div>
+    <div class="nav-item" data-page="homework"><span class="nav-icon">📝</span><span class="nav-label">Assign Homework</span></div>
+    <div class="nav-item" data-page="grades"><span class="nav-icon">📊</span><span class="nav-label">Enter Grades</span></div>
+    <div class="nav-item" data-page="exams"><span class="nav-icon">📋</span><span class="nav-label">Exam Management</span></div>
+    <div class="nav-item" data-page="lessonplans"><span class="nav-icon">📗</span><span class="nav-label">Lesson Plans</span></div>
+    <div class="nav-item" data-page="materials"><span class="nav-icon">📁</span><span class="nav-label">Upload Materials</span></div>
+
+    <div class="nav-section-title">Students</div>
+    <div class="nav-item" data-page="students"><span class="nav-icon">👥</span><span class="nav-label">Student List</span></div>
+    <div class="nav-item" data-page="reports"><span class="nav-icon">📈</span><span class="nav-label">Student Reports</span></div>
+    <div class="nav-item" data-page="leavereq"><span class="nav-icon">📄</span><span class="nav-label">Leave Requests</span><span class="nav-badge">3</span></div>
+
+    <div class="nav-section-title">Communication</div>
+    <div class="nav-item" data-page="messages"><span class="nav-icon">💬</span><span class="nav-label">Messages</span><span class="nav-badge">4</span></div>
+    <div class="nav-item" data-page="announcements"><span class="nav-icon">📢</span><span class="nav-label">Announcements</span></div>
+    <div class="nav-item" data-page="ptm"><span class="nav-icon">🤝</span><span class="nav-label">PTM Slots</span></div>
+
+    <div class="nav-section-title">Account</div>
+    <div class="nav-item" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">My Profile</span></div>
+    <div class="nav-item" data-page="payroll"><span class="nav-icon">💰</span><span class="nav-label">Payroll</span></div>
+    <div class="nav-item" data-page="leave"><span class="nav-icon">🏖</span><span class="nav-label">Leave Tracker</span></div>
+  </nav>
+  <div class="sidebar-bottom">
+    <a href="login.html"><button class="logout-btn">🚪 Sign Out</button></a>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2 id="page-title">Dashboard</h2>
+      <div class="breadcrumb" id="page-breadcrumb">Dashboard / Overview</div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-action" style="position:relative;" onclick="showToast('4 new messages','info')">🔔<span class="notif-dot"></span></button>
+      <div class="topbar-profile">
+        <div class="avatar" style="background:#22863a;color:white;">RS</div>
+        <div><div class="profile-name">Rahul Sharma</div><div class="profile-role">Mathematics Teacher</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="dash-page" id="page-dashboard">
+      <div class="page-title animate"><h1>Good Morning, Mr. Sharma! 🌟</h1><p>Tuesday, Feb 18, 2025 · Here's your teaching overview</p></div>
+      <div class="grid-4 mb-24">
+        <div class="stat-card animate delay-1"><div class="stat-icon" style="background:#dcfce7;">👥</div><div class="stat-body"><div class="stat-value">186</div><div class="stat-label">Total Students</div></div></div>
+        <div class="stat-card animate delay-2"><div class="stat-icon" style="background:#e0f2fe;">🏫</div><div class="stat-body"><div class="stat-value">6</div><div class="stat-label">Classes Assigned</div></div></div>
+        <div class="stat-card animate delay-3"><div class="stat-icon" style="background:#fef3c7;">📝</div><div class="stat-body"><div class="stat-value">12</div><div class="stat-label">Homework Active</div></div></div>
+        <div class="stat-card animate delay-4"><div class="stat-icon" style="background:#fce7f3;">💬</div><div class="stat-body"><div class="stat-value">4</div><div class="stat-label">Unread Messages</div></div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card animate">
+          <div class="card-header"><h3>📅 Today's Classes</h3><span class="badge badge-info">Feb 18</span></div>
+          <div class="card-body">
+            <div class="schedule-item"><div class="sched-time">8:00–8:45</div><div class="sched-info"><div class="sched-subject">Class X-B · Mathematics</div><div class="sched-room">Room 201 · 32 students</div></div><span class="badge badge-info sched-tag">Now</span></div>
+            <div class="schedule-item"><div class="sched-time">9:30–10:15</div><div class="sched-info"><div class="sched-subject">Class IX-A · Mathematics</div><div class="sched-room">Room 102 · 35 students</div></div></div>
+            <div class="schedule-item"><div class="sched-time">11:15–12:00</div><div class="sched-info"><div class="sched-subject">Class VIII-C · Mathematics</div><div class="sched-room">Room 305 · 30 students</div></div></div>
+            <div class="schedule-item"><div class="sched-time">1:00–1:45</div><div class="sched-info"><div class="sched-subject">Class X-A · Mathematics</div><div class="sched-room">Room 203 · 33 students</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card animate mb-24">
+            <div class="card-header"><h3>📊 Attendance Today</h3><button class="btn btn-gold btn-sm" onclick="document.querySelector('[data-page=attendance]').click()">Mark Now</button></div>
+            <div class="card-body">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div><div class="flex-between mb-4"><span class="text-sm fw-600">Class X-B</span><span class="badge badge-success">Marked</span></div><div class="progress"><div class="progress-bar success" style="width:94%"></div></div><div class="text-xs text-muted mt-4">30/32 present</div></div>
+                <div><div class="flex-between mb-4"><span class="text-sm fw-600">Class IX-A</span><span class="badge badge-warning">Pending</span></div><div class="progress"><div class="progress-bar" style="width:0%"></div></div></div>
+                <div><div class="flex-between mb-4"><span class="text-sm fw-600">Class VIII-C</span><span class="badge badge-warning">Pending</span></div><div class="progress"><div class="progress-bar" style="width:0%"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card animate">
+            <div class="card-header"><h3>📋 Leave Requests</h3><span class="badge badge-danger">3 pending</span></div>
+            <div class="card-body">
+              <div class="announcement-item"><div class="ann-dot" style="background:var(--warning)"></div><div class="ann-body"><div class="ann-title">Arjun Mehta — Medical Leave</div><div class="ann-meta">Feb 19–20 · X-B · Roll 3</div><div style="display:flex;gap:8px;margin-top:8px;"><button class="btn btn-gold btn-sm" onclick="showToast('Leave approved!','success')">✓ Approve</button><button class="btn btn-danger btn-sm" onclick="showToast('Leave rejected','error')">✕ Reject</button></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MARK ATTENDANCE ═══ -->
+    <div class="dash-page" id="page-attendance" style="display:none;">
+      <div class="page-title"><h1>✅ Mark Attendance</h1><p>Feb 18, 2025 · Class X-B · Mathematics</p></div>
+      <div class="card mb-24">
+        <div class="card-header">
+          <div style="display:flex;gap:12px;align-items:center;">
+            <select class="form-control" style="width:auto;"><option>Class X-B</option><option>Class IX-A</option><option>Class VIII-C</option><option>Class X-A</option></select>
+            <input type="date" class="form-control" style="width:auto;" value="2025-02-18">
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-gold btn-sm" onclick="markAll('P')">✓ Mark All Present</button>
+            <button class="btn btn-outline btn-sm" onclick="markAll('A')">✕ Mark All Absent</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;" id="att-list">
+            <!-- Generated by JS -->
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px;justify-content:flex-end;">
+            <button class="btn btn-outline">Cancel</button>
+            <button class="btn btn-primary" onclick="showToast('Attendance saved successfully!','success')">💾 Save Attendance</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ENTER GRADES ═══ -->
+    <div class="dash-page" id="page-grades" style="display:none;">
+      <div class="page-title"><h1>📊 Enter Grades</h1></div>
+      <div class="card mb-24">
+        <div class="card-header">
+          <div style="display:flex;gap:12px;">
+            <select class="form-control" style="width:auto;"><option>Class X-B</option><option>Class IX-A</option></select>
+            <select class="form-control" style="width:auto;"><option>FA1 (10 Marks)</option><option>FA2 (10 Marks)</option><option>SA1 (80 Marks)</option></select>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="showToast('Grades saved!','success')">💾 Save Grades</button>
+        </div>
+        <div class="card-body" style="overflow-x:auto;">
+          <table class="table">
+            <thead><tr><th>Roll No.</th><th>Student Name</th><th>Marks (out of 10)</th><th>Remarks</th></tr></thead>
+            <tbody id="grades-tbody">
+              <!-- Generated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ASSIGN HOMEWORK ═══ -->
+    <div class="dash-page" id="page-homework" style="display:none;">
+      <div class="page-title"><h1>📝 Assign Homework</h1></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Create New Assignment</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-control" placeholder="e.g. Chapter 6: Triangles — Exercise 6.1"></div>
+            <div class="form-group"><label class="form-label">Class(es)</label>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" checked> X-B</label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox"> X-A</label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox"> IX-A</label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox"> IX-B</label>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">Instructions</label><textarea class="form-control" rows="4" placeholder="Describe the assignment in detail..."></textarea></div>
+            <div class="grid-2" style="gap:14px;">
+              <div class="form-group"><label class="form-label">Due Date</label><input type="date" class="form-control" value="2025-02-21"></div>
+              <div class="form-group"><label class="form-label">Max Marks</label><input type="number" class="form-control" value="10"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Attach File (Optional)</label><input type="file" class="form-control"></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showToast('Assignment created!','success')">📤 Assign Homework</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Active Assignments</h3></div>
+          <div class="card-body">
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--danger)"></div><div class="ann-body"><div class="ann-title">Chapter 5 — Polynomials</div><div class="ann-meta">Due: Feb 19 · X-B · 28/32 submitted</div><div class="progress mt-8"><div class="progress-bar" style="width:87%"></div></div></div></div>
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--warning)"></div><div class="ann-body"><div class="ann-title">Exercise 4.1–4.3</div><div class="ann-meta">Due: Feb 21 · IX-A · 22/35 submitted</div><div class="progress mt-8"><div class="progress-bar" style="width:63%;background:var(--warning)"></div></div></div></div>
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--success)"></div><div class="ann-body"><div class="ann-title">Chapter 3 Revision Test</div><div class="ann-meta">Due: Feb 14 · X-B · All submitted ✓</div><div class="progress mt-8"><div class="progress-bar success" style="width:100%"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STUDENT LIST ═══ -->
+    <div class="dash-page" id="page-students" style="display:none;">
+      <div class="page-title"><h1>👥 Student List</h1></div>
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex;gap:12px;">
+            <select class="form-control" style="width:auto;"><option>Class X-B (32 students)</option><option>Class IX-A</option></select>
+            <input type="text" class="form-control" style="width:220px;" placeholder="🔍 Search student...">
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="showToast('List exported!','success')">⬇ Export</button>
+        </div>
+        <div class="card-body">
+          <table class="table">
+            <thead><tr><th>Roll</th><th>Name</th><th>Attendance</th><th>Avg. Marks</th><th>Last HW</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td class="fw-600">Aaditi Sharma</td><td>96%</td><td>91/100</td><td><span class="badge badge-success">Submitted</span></td><td><span class="badge badge-success">Good</span></td></tr>
+              <tr><td>2</td><td class="fw-600">Arjun Mehta</td><td>88%</td><td>83/100</td><td><span class="badge badge-warning">Pending</span></td><td><span class="badge badge-warning">Average</span></td></tr>
+              <tr><td>3</td><td class="fw-600">Divya Nair</td><td>98%</td><td>95/100</td><td><span class="badge badge-success">Submitted</span></td><td><span class="badge badge-success">Excellent</span></td></tr>
+              <tr><td>4</td><td class="fw-600">Kartik Singh</td><td>72%</td><td>67/100</td><td><span class="badge badge-danger">Missing</span></td><td><span class="badge badge-danger">At Risk</span></td></tr>
+              <tr><td>15</td><td class="fw-600">Riya Arora</td><td>92%</td><td>92/100</td><td><span class="badge badge-warning">Pending</span></td><td><span class="badge badge-success">Good</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LESSON PLANS ═══ -->
+    <div class="dash-page" id="page-lessonplans" style="display:none;">
+      <div class="page-title"><h1>📗 Lesson Plans</h1></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Create Lesson Plan</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Class & Date</label><div class="grid-2" style="gap:14px;"><select class="form-control"><option>X-B</option><option>IX-A</option></select><input type="date" class="form-control" value="2025-02-20"></div></div>
+            <div class="form-group"><label class="form-label">Topic</label><input type="text" class="form-control" placeholder="e.g. Introduction to Triangles"></div>
+            <div class="form-group"><label class="form-label">Learning Objectives</label><textarea class="form-control" rows="3" placeholder="By the end of this lesson, students will..."></textarea></div>
+            <div class="form-group"><label class="form-label">Teaching Method</label><select class="form-control"><option>Lecture + Discussion</option><option>Project Based</option><option>Demonstration</option><option>Collaborative</option></select></div>
+            <div class="form-group"><label class="form-label">Resources Needed</label><input type="text" class="form-control" placeholder="Textbook, charts, calculator..."></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showToast('Lesson plan saved!','success')">💾 Save Plan</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>This Week's Plans</h3></div>
+          <div class="card-body">
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--success)"></div><div class="ann-body"><div class="ann-title">Triangles — Introduction</div><div class="ann-meta">Feb 17 · X-B · Completed ✓</div></div></div>
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--gold)"></div><div class="ann-body"><div class="ann-title">Polynomials — Factorisation</div><div class="ann-meta">Feb 18 · X-B · Today</div></div></div>
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--border)"></div><div class="ann-body"><div class="ann-title">Polynomials — Applications</div><div class="ann-meta">Feb 19 · X-B · Upcoming</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PTM SLOTS ═══ -->
+    <div class="dash-page" id="page-ptm" style="display:none;">
+      <div class="page-title"><h1>🤝 PTM Slots — March 2, 2025</h1></div>
+      <div class="card">
+        <div class="card-header"><h3>My Booked Appointments</h3></div>
+        <div class="card-body">
+          <table class="table"><thead><tr><th>Time</th><th>Parent</th><th>Student</th><th>Class</th><th>Topic</th><th>Status</th></tr></thead><tbody>
+            <tr><td>10:00 AM</td><td>Mr. Ramesh Arora</td><td>Riya Arora</td><td>X-B</td><td>Social Science performance</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+            <tr><td>10:15 AM</td><td>Mrs. Priya Mehta</td><td>Arjun Mehta</td><td>X-B</td><td>Overall performance & attendance</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+            <tr><td>10:30 AM</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-info">Available</span></td></tr>
+            <tr><td>10:45 AM</td><td>Mr. Vijay Singh</td><td>Kartik Singh</td><td>X-B</td><td>At risk — urgent discussion</td><td><span class="badge badge-warning">Pending</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERIC PAGES -->
+    <div class="dash-page" id="page-myclasses" style="display:none;"><div class="page-title"><h1>🏫 My Classes</h1></div><div class="grid-3"><div class="card" style="text-align:center;padding:24px;border-top:4px solid var(--gold);"><div style="font-size:32px;margin-bottom:10px;">🎓</div><h3>Class X-B</h3><div class="text-muted text-sm">32 Students · Mathematics</div></div><div class="card" style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:10px;">🎓</div><h3>Class X-A</h3><div class="text-muted text-sm">33 Students · Mathematics</div></div><div class="card" style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:10px;">🎓</div><h3>Class IX-A</h3><div class="text-muted text-sm">35 Students · Mathematics</div></div><div class="card" style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:10px;">🎓</div><h3>Class IX-B</h3><div class="text-muted text-sm">34 Students · Mathematics</div></div><div class="card" style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:10px;">🎓</div><h3>Class VIII-C</h3><div class="text-muted text-sm">30 Students · Mathematics</div></div><div class="card" style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:10px;">🎓</div><h3>Class VIII-A</h3><div class="text-muted text-sm">22 Students · Mathematics</div></div></div></div>
+    <div class="dash-page" id="page-schedule" style="display:none;"><div class="page-title"><h1>📅 My Weekly Schedule</h1></div><div class="card"><div class="card-body"><table class="timetable"><thead><tr><th>Period</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead><tbody><tr><td class="period">8:00–8:45</td><td class="subject-cell math">X-B · 201</td><td class="subject-cell math">X-B · 201</td><td class="subject-cell">Free</td><td class="subject-cell math">IX-A · 102</td><td class="subject-cell math">X-A · 203</td></tr><tr><td class="period">9:30–10:15</td><td class="subject-cell math">IX-A · 102</td><td class="subject-cell math">IX-A · 102</td><td class="subject-cell math">X-B · 201</td><td class="subject-cell math">X-A · 203</td><td class="subject-cell">Free</td></tr><tr><td class="period">11:15–12:00</td><td class="subject-cell math">VIII-C · 305</td><td class="subject-cell math">VIII-C · 305</td><td class="subject-cell math">VIII-A · 104</td><td class="subject-cell">Free</td><td class="subject-cell math">IX-B · 201</td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-exams" style="display:none;"><div class="page-title"><h1>📋 Exam Management</h1></div><div class="card"><div class="card-body"><div class="alert alert-info"><span>📢</span><div>Mid-Term exams: Mar 10–20. Question paper submission deadline: Mar 1.</div></div><table class="table"><thead><tr><th>Class</th><th>Exam</th><th>Date</th><th>Paper Status</th></tr></thead><tbody><tr><td>X-B</td><td>Mid-Term Math</td><td>Mar 10</td><td><span class="badge badge-warning">Draft</span></td></tr><tr><td>IX-A</td><td>Mid-Term Math</td><td>Mar 11</td><td><span class="badge badge-info">Not Started</span></td></tr></tbody></table><button class="btn btn-primary mt-16" onclick="showToast('Paper submitted!','success')">📤 Submit Question Paper</button></div></div></div>
+    <div class="dash-page" id="page-materials" style="display:none;"><div class="page-title"><h1>📁 Upload Materials</h1></div><div class="card"><div class="card-header"><h3>Upload Study Material</h3></div><div class="card-body"><div class="form-group"><label class="form-label">Title</label><input type="text" class="form-control" placeholder="e.g. Chapter 6 Notes"></div><div class="form-group"><label class="form-label">Class</label><select class="form-control"><option>X-B</option><option>IX-A</option><option>All Classes</option></select></div><div class="form-group"><label class="form-label">File</label><input type="file" class="form-control"></div><button class="btn btn-primary" onclick="showToast('Material uploaded!','success')">📤 Upload</button></div></div></div>
+    <div class="dash-page" id="page-reports" style="display:none;"><div class="page-title"><h1>📈 Student Reports</h1></div><div class="card"><div class="card-body"><div class="alert alert-info"><span>ℹ</span><div>Detailed analytics for each class. Filter by class, subject, and term.</div></div><div class="grid-3"><div style="text-align:center;padding:20px;background:var(--cream);border-radius:12px;"><div style="font-size:28px;">95%</div><div class="text-muted text-sm">X-B Class Average</div></div><div style="text-align:center;padding:20px;background:var(--cream);border-radius:12px;"><div style="font-size:28px;">87%</div><div class="text-muted text-sm">IX-A Class Average</div></div><div style="text-align:center;padding:20px;background:var(--cream);border-radius:12px;"><div style="font-size:28px;">3</div><div class="text-muted text-sm">Students At Risk</div></div></div></div></div></div>
+    <div class="dash-page" id="page-leavereq" style="display:none;"><div class="page-title"><h1>📄 Leave Requests</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Student</th><th>Class</th><th>Period</th><th>Reason</th><th>Action</th></tr></thead><tbody><tr><td>Arjun Mehta</td><td>X-B</td><td>Feb 19–20</td><td>Medical</td><td><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" onclick="showToast('Approved!','success')">✓</button><button class="btn btn-danger btn-sm" onclick="showToast('Rejected','error')">✕</button></div></td></tr><tr><td>Priya Verma</td><td>IX-A</td><td>Feb 20</td><td>Family</td><td><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" onclick="showToast('Approved!','success')">✓</button><button class="btn btn-danger btn-sm" onclick="showToast('Rejected','error')">✕</button></div></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-messages" style="display:none;"><div class="page-title"><h1>💬 Messages</h1></div><div class="card"><div class="card-body"><div class="announcement-item"><div class="ann-dot" style="background:var(--danger)"></div><div class="ann-body"><div class="ann-title">Mr. Ramesh Arora (Parent) — Re: Riya's progress</div><div class="ann-meta">Today · Unread</div><div class="ann-text">Dear Sir, I wanted to ask about Riya's performance in Social Science specifically...</div></div></div><div class="announcement-item"><div class="ann-dot" style="background:var(--info)"></div><div class="ann-body"><div class="ann-title">Admin — Exam paper deadline</div><div class="ann-meta">Yesterday · Unread</div><div class="ann-text">Please submit your mid-term question papers by March 1, 2025.</div></div></div></div></div></div>
+    <div class="dash-page" id="page-announcements" style="display:none;"><div class="page-title"><h1>📢 Post Announcement</h1></div><div class="card"><div class="card-body"><div class="form-group"><label class="form-label">Title</label><input type="text" class="form-control" placeholder="Announcement title..."></div><div class="form-group"><label class="form-label">Message</label><textarea class="form-control" rows="5" placeholder="Write your announcement here..."></textarea></div><div class="form-group"><label class="form-label">Send To</label><div style="display:flex;gap:12px;"><label><input type="checkbox" checked> All Students</label><label><input type="checkbox"> Parents</label></div></div><button class="btn btn-primary" onclick="showToast('Announcement posted!','success')">📢 Post Announcement</button></div></div></div>
+    <div class="dash-page" id="page-profile" style="display:none;"><div class="page-title"><h1>👤 My Profile</h1></div><div class="card"><div class="card-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;"><div><div class="text-xs text-muted mb-4">Name</div><div class="fw-600">Mr. Rahul Sharma</div></div><div><div class="text-xs text-muted mb-4">Employee ID</div><div class="fw-600">TCH-2020-015</div></div><div><div class="text-xs text-muted mb-4">Subject</div><div class="fw-600">Mathematics</div></div><div><div class="text-xs text-muted mb-4">Department</div><div class="fw-600">Science & Maths</div></div><div><div class="text-xs text-muted mb-4">Qualification</div><div class="fw-600">M.Sc. Mathematics, B.Ed.</div></div><div><div class="text-xs text-muted mb-4">Experience</div><div class="fw-600">12 Years</div></div></div></div></div></div>
+    <div class="dash-page" id="page-payroll" style="display:none;"><div class="page-title"><h1>💰 Payroll</h1></div><div class="card"><div class="card-body"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px;"><div class="fee-stat"><div class="fs-amount text-success">₹65,000</div><div class="fs-label">Monthly Gross</div></div><div class="fee-stat"><div class="fs-amount text-danger">₹8,200</div><div class="fs-label">Deductions</div></div><div class="fee-stat"><div class="fs-amount">₹56,800</div><div class="fs-label">Net Pay</div></div></div><table class="table"><thead><tr><th>Month</th><th>Gross</th><th>Deductions</th><th>Net</th><th>Status</th><th>Slip</th></tr></thead><tbody><tr><td>Jan 2025</td><td>₹65,000</td><td>₹8,200</td><td>₹56,800</td><td><span class="badge badge-success">Credited</span></td><td><button class="btn btn-gold btn-sm" onclick="showToast('Slip downloaded!','success')">⬇</button></td></tr><tr><td>Dec 2024</td><td>₹65,000</td><td>₹8,200</td><td>₹56,800</td><td><span class="badge badge-success">Credited</span></td><td><button class="btn btn-gold btn-sm" onclick="showToast('Slip downloaded!','success')">⬇</button></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-leave" style="display:none;"><div class="page-title"><h1>🏖 My Leave</h1></div><div class="grid-2"><div class="card"><div class="card-header"><h3>Apply for Leave</h3></div><div class="card-body"><div class="form-group"><label class="form-label">Leave Type</label><select class="form-control"><option>Casual Leave</option><option>Medical Leave</option><option>Emergency</option></select></div><div class="grid-2" style="gap:14px;"><div class="form-group"><label class="form-label">From</label><input type="date" class="form-control"></div><div class="form-group"><label class="form-label">To</label><input type="date" class="form-control"></div></div><div class="form-group"><label class="form-label">Reason</label><textarea class="form-control" rows="3"></textarea></div><button class="btn btn-primary" onclick="showToast('Leave submitted!','success')">Submit</button></div></div><div class="card"><div class="card-header"><h3>Leave Balance</h3></div><div class="card-body"><div style="display:flex;flex-direction:column;gap:12px;"><div class="flex-between"><span class="fw-600">Casual Leave</span><span>8 / 12 remaining</span></div><div class="progress"><div class="progress-bar" style="width:67%"></div></div><div class="flex-between mt-8"><span class="fw-600">Medical Leave</span><span>10 / 10 remaining</span></div><div class="progress"><div class="progress-bar success" style="width:100%"></div></div></div></div></div></div></div>
+
+  </div>
+</main>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // Generate attendance list
+  const students = ['Aaditi Sharma','Arjun Mehta','Divya Nair','Kartik Singh','Meera Patel','Nikhil Rao','Pooja Gupta','Rahul Verma','Riya Arora','Sanya Khanna','Tarun Joshi','Usha Nair','Vikram Das','Yamini Shetty','Zara Malik'];
+  function renderAttendance() {
+    const container = document.getElementById('att-list');
+    if (!container) return;
+    container.innerHTML = students.map((s,i) => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--cream);border-radius:8px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:32px;height:32px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:12px;font-weight:700;">${i+1}</div>
+          <div><div style="font-size:13px;font-weight:600;">${s}</div><div style="font-size:11px;color:var(--muted);">Roll ${i+1}</div></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button onclick="this.className='btn btn-gold btn-sm';this.nextSibling.className='btn btn-outline btn-sm'" class="btn btn-gold btn-sm">P</button>
+          <button onclick="this.className='btn btn-danger btn-sm';this.previousSibling.className='btn btn-outline btn-sm'" class="btn btn-outline btn-sm">A</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  function markAll(status) {
+    document.querySelectorAll('#att-list .btn').forEach(btn => {
+      if (status === 'P') btn.className = btn.textContent === 'P' ? 'btn btn-gold btn-sm' : 'btn btn-outline btn-sm';
+      else btn.className = btn.textContent === 'A' ? 'btn btn-danger btn-sm' : 'btn btn-outline btn-sm';
+    });
+  }
+
+  // Generate grades table
+  function renderGrades() {
+    const tbody = document.getElementById('grades-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = students.map((s,i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td class="fw-600">${s}</td>
+        <td><input type="number" min="0" max="10" class="form-control" style="width:80px;" value="${Math.floor(Math.random()*4)+7}"></td>
+        <td><input type="text" class="form-control" placeholder="Remarks..." style="width:160px;"></td>
+      </tr>
+    `).join('');
+  }
+  renderAttendance();
+  renderGrades();
+</script>
+</body>
+</html>

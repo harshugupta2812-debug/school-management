@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Evergreen Academy</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .login-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+  @media(max-width:768px){ .login-page{grid-template-columns:1fr;} .login-left{display:none;} }
+</style>
+</head>
+<body>
+<div class="login-page">
+
+  <!-- LEFT PANEL -->
+  <div class="login-left">
+    <div class="login-left-content">
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;margin-bottom:40px;text-decoration:none;">
+        <div style="width:44px;height:44px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;">⚜</div>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--white);">Evergreen Academy</div>
+          <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);">School Portal</div>
+        </div>
+      </a>
+      <h1>Welcome<br>Back to <span>Campus</span></h1>
+      <p>Your complete school management portal — access grades, attendance, fees, schedules, and everything in between.</p>
+      <div class="login-features">
+        <div class="login-feature">
+          <div class="lf-icon">📊</div>
+          <div class="lf-text">Real-time grades and academic progress tracking</div>
+        </div>
+        <div class="login-feature">
+          <div class="lf-icon">📅</div>
+          <div class="lf-text">Live timetable, exam schedules, and reminders</div>
+        </div>
+        <div class="login-feature">
+          <div class="lf-icon">💰</div>
+          <div class="lf-text">Online fee payment and receipt downloads</div>
+        </div>
+        <div class="login-feature">
+          <div class="lf-icon">💬</div>
+          <div class="lf-text">Direct messaging with teachers and admin</div>
+        </div>
+        <div class="login-feature">
+          <div class="lf-icon">📢</div>
+          <div class="lf-text">Instant notifications for announcements & circulars</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-header">
+        <h2>Sign In</h2>
+        <p>Select your role and enter your credentials</p>
+      </div>
+
+      <!-- ROLE SELECTOR -->
+      <div class="role-tabs" id="role-tabs">
+        <button class="role-tab active" data-role="student" onclick="setRole('student',this)">🎓 Student</button>
+        <button class="role-tab" data-role="parent"  onclick="setRole('parent',this)">👨‍👩‍👧 Parent</button>
+        <button class="role-tab" data-role="teacher" onclick="setRole('teacher',this)">👩‍🏫 Teacher</button>
+        <button class="role-tab" data-role="admin"   onclick="setRole('admin',this)">⚙️ Admin</button>
+        <button class="role-tab" data-role="accountant" onclick="setRole('accountant',this)">💼 Accountant</button>
+        <button class="role-tab" data-role="principal" onclick="setRole('principal',this)">🏫 Principal</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" id="id-label">Student ID / Roll Number</label>
+          <input type="text" class="form-control" id="login-id" placeholder="e.g. STU-2024-001" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div style="position:relative;">
+            <input type="password" class="form-control" id="login-pass" placeholder="Enter your password" required>
+            <button type="button" onclick="togglePass()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:16px;">👁</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox"> Remember me
+          </label>
+          <a href="#" style="font-size:13px;color:var(--gold);">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;">
+          Sign In &nbsp;→
+        </button>
+      </form>
+
+      <div style="text-align:center;margin-top:24px;font-size:13px;color:var(--muted);">
+        Need access? &nbsp;<a href="admissions.html" style="color:var(--gold);font-weight:600;">Apply for Admission</a>
+      </div>
+
+      <div style="margin-top:28px;padding:16px;background:var(--cream2);border-radius:10px;">
+        <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;letter-spacing:0.5px;">DEMO CREDENTIALS</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button onclick="fillDemo('student')" style="padding:8px;background:var(--white);border:1px solid var(--border);border-radius:6px;font-size:12px;cursor:pointer;">🎓 Student Demo</button>
+          <button onclick="fillDemo('parent')"  style="padding:8px;background:var(--white);border:1px solid var(--border);border-radius:6px;font-size:12px;cursor:pointer;">👨‍👩‍👧 Parent Demo</button>
+          <button onclick="fillDemo('teacher')" style="padding:8px;background:var(--white);border:1px solid var(--border);border-radius:6px;font-size:12px;cursor:pointer;">👩‍🏫 Teacher Demo</button>
+          <button onclick="fillDemo('admin')"   style="padding:8px;background:var(--white);border:1px solid var(--border);border-radius:6px;font-size:12px;cursor:pointer;">⚙️ Admin Demo</button>
+          <button onclick="fillDemo('accountant')" style="padding:8px;background:var(--white);border:1px solid var(--border);border-radius:6px;font-size:12px;cursor:pointer;">💼 Accountant Demo</button>
+          <button onclick="fillDemo('principal')"   style="padding:8px;background:var(--white);border:1px solid var(--border);border-radius:6px;font-size:12px;cursor:pointer;">🏫 Principal Demo</button>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:20px;">
+        <a href="index.html" style="font-size:13px;color:var(--muted);">← Back to Main Website</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="site-config.js"></script>
+<script src="app.js"></script>
+<script>
+  let currentRole = 'student';
+  const labels = {
+    student: 'Student Email / ID',
+    parent:  'Parent Email / Registered Mobile',
+    teacher: 'Teacher Email / Employee ID',
+    admin:   'Admin Email',
+    accountant: 'Accountant Email',
+    principal: 'Principal Email'
+  };
+  const placeholders = {
+    student: 'e.g. riya.arora@student.evergreenacademy.edu',
+    parent:  'e.g. ramesh.arora@gmail.com',
+    teacher: 'e.g. rahul.sharma@evergreenacademy.edu',
+    admin:   'e.g. admin@evergreenacademy.edu',
+    accountant: 'e.g. accounts@evergreenacademy.edu',
+    principal: 'e.g. principal@evergreenacademy.edu'
+  };
+  const demos = {
+    student: { id: 'riya.arora@student.evergreenacademy.edu', pass: 'Student@123', page: 'student-dashboard.html' },
+    parent:  { id: 'ramesh.arora@gmail.com',                  pass: 'Parent@123',  page: 'parent-dashboard.html'  },
+    teacher: { id: 'rahul.sharma@evergreenacademy.edu',       pass: 'Teacher@123', page: 'teacher-dashboard.html' },
+    admin:   { id: 'admin@evergreenacademy.edu',              pass: 'Admin@123',   page: 'admin-dashboard.html'   },
+    accountant: { id: 'accounts@evergreenacademy.edu',        pass: 'Accountant@123', page: 'admin-dashboard.html' },
+    principal: { id: 'principal@evergreenacademy.edu',        pass: 'Principal@123', page: 'admin-dashboard.html' }
+  };
+
+  // Auto-select role from URL param
+  const urlRole = new URLSearchParams(location.search).get('role');
+  if (urlRole && demos[urlRole]) {
+    setRole(urlRole, document.querySelector(`[data-role="${urlRole}"]`));
+  }
+
+  function setRole(role, btn) {
+    currentRole = role;
+    document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('id-label').textContent = labels[role];
+    document.getElementById('login-id').placeholder = placeholders[role];
+    document.getElementById('login-id').value = '';
+    document.getElementById('login-pass').value = '';
+  }
+
+  function fillDemo(role) {
+    setRole(role, document.querySelector(`[data-role="${role}"]`));
+    document.getElementById('login-id').value   = demos[role].id;
+    document.getElementById('login-pass').value = demos[role].pass;
+  }
+
+  function togglePass() {
+    const inp = document.getElementById('login-pass');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type=submit]');
+    const identifier = document.getElementById('login-id').value.trim();
+    const password = document.getElementById('login-pass').value;
+    btn.textContent = 'Signing in...';
+    btn.disabled = true;
+
+    try {
+      if (!isApiEnabled()) {
+        showToast('No live backend is configured. Opening demo dashboard.', 'info');
+        setTimeout(() => {
+          window.location.href = demos[currentRole].page;
+        }, 700);
+        return;
+      }
+
+      const result = await apiRequest('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier,
+          password,
+          role: currentRole
+        })
+      });
+
+      localStorage.setItem('access_token', result.access_token);
+      localStorage.setItem('refresh_token', result.refresh_token);
+      localStorage.setItem('current_role', result.role);
+      localStorage.setItem('current_user_name', result.name);
+
+      window.location.href = result.redirect_url || demos[currentRole].page;
+    } catch (error) {
+      showToast(error.message || 'Login failed. Please try again.', 'error');
+      btn.textContent = 'Sign In  →';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Evergreen Academy</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .sidebar { background: #0d1b2a; }
+  .nav-item.active { color: #fca5a5 !important; border-left-color: #fca5a5 !important; background: rgba(252,165,165,0.08) !important; }
+  .brand-text .role { color: #fca5a5 !important; }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon" style="background:#dc2626;color:white;font-size:18px;">⚙</div>
+    <div class="brand-text">
+      <div class="name">Evergreen Academy</div>
+      <div class="role" style="color:#fca5a5;">Admin Panel</div>
+    </div>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar" style="background:#dc2626;color:white;">AD</div>
+    <div>
+      <div class="user-name">Admin User</div>
+      <div class="user-id">admin01 · Super Admin</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Overview</div>
+    <div class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></div>
+    <div class="nav-item" data-page="analytics"><span class="nav-icon">📈</span><span class="nav-label">Analytics & Reports</span></div>
+
+    <div class="nav-section-title">Students</div>
+    <div class="nav-item" data-page="students"><span class="nav-icon">🎓</span><span class="nav-label">All Students</span></div>
+    <div class="nav-item" data-page="admissions"><span class="nav-icon">📋</span><span class="nav-label">Admissions</span><span class="nav-badge">12</span></div>
+    <div class="nav-item" data-page="classes"><span class="nav-icon">🏫</span><span class="nav-label">Classes & Sections</span></div>
+    <div class="nav-item" data-page="attendance"><span class="nav-icon">✅</span><span class="nav-label">Attendance Reports</span></div>
+    <div class="nav-item" data-page="results"><span class="nav-icon">📊</span><span class="nav-label">Exam Results</span></div>
+    <div class="nav-item" data-page="idcards"><span class="nav-icon">🪪</span><span class="nav-label">ID Cards</span></div>
+
+    <div class="nav-section-title">Staff</div>
+    <div class="nav-item" data-page="teachers"><span class="nav-icon">👩‍🏫</span><span class="nav-label">Teachers</span></div>
+    <div class="nav-item" data-page="staff"><span class="nav-icon">👥</span><span class="nav-label">Non-Teaching Staff</span></div>
+    <div class="nav-item" data-page="payroll"><span class="nav-icon">💰</span><span class="nav-label">Payroll</span></div>
+    <div class="nav-item" data-page="leaves"><span class="nav-icon">📄</span><span class="nav-label">Leave Management</span><span class="nav-badge">5</span></div>
+
+    <div class="nav-section-title">Academics</div>
+    <div class="nav-item" data-page="timetable"><span class="nav-icon">📅</span><span class="nav-label">Master Timetable</span></div>
+    <div class="nav-item" data-page="exams"><span class="nav-icon">📋</span><span class="nav-label">Exam Management</span></div>
+    <div class="nav-item" data-page="library"><span class="nav-icon">📚</span><span class="nav-label">Library</span></div>
+    <div class="nav-item" data-page="calendar"><span class="nav-icon">📆</span><span class="nav-label">Academic Calendar</span></div>
+
+    <div class="nav-section-title">Financials</div>
+    <div class="nav-item" data-page="fees"><span class="nav-icon">💳</span><span class="nav-label">Fee Management</span></div>
+    <div class="nav-item" data-page="expenses"><span class="nav-icon">📉</span><span class="nav-label">Expenses</span></div>
+    <div class="nav-item" data-page="budget"><span class="nav-icon">🏦</span><span class="nav-label">Budget</span></div>
+
+    <div class="nav-section-title">School</div>
+    <div class="nav-item" data-page="transport"><span class="nav-icon">🚌</span><span class="nav-label">Transport</span></div>
+    <div class="nav-item" data-page="hostel"><span class="nav-icon">🏠</span><span class="nav-label">Hostel</span></div>
+    <div class="nav-item" data-page="notices"><span class="nav-icon">📢</span><span class="nav-label">Notices & Circulars</span></div>
+    <div class="nav-item" data-page="events"><span class="nav-icon">🎉</span><span class="nav-label">Events</span></div>
+    <div class="nav-item" data-page="gallery"><span class="nav-icon">🖼</span><span class="nav-label">Gallery</span></div>
+    <div class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></div>
+  </nav>
+  <div class="sidebar-bottom">
+    <a href="login.html"><button class="logout-btn">🚪 Sign Out</button></a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2 id="page-title">Dashboard</h2>
+      <div class="breadcrumb" id="page-breadcrumb">Admin / Overview</div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-action" onclick="showToast('5 pending tasks','warning')" style="position:relative;">🔔<span class="notif-dot"></span></button>
+      <a href="index.html" class="btn btn-outline btn-sm">🌐 Public Site</a>
+      <div class="topbar-profile">
+        <div class="avatar" style="background:#dc2626;color:white;">AD</div>
+        <div><div class="profile-name">Admin User</div><div class="profile-role">Super Administrator</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="dash-page" id="page-dashboard">
+      <div class="page-title animate"><h1>School Overview 🏫</h1><p>Tuesday, Feb 18, 2025 · Everything you need to manage Evergreen Academy</p></div>
+
+      <!-- STAT CARDS -->
+      <div class="grid-4 mb-24">
+        <div class="stat-card animate delay-1" style="border-top:3px solid var(--gold);">
+          <div class="stat-icon" style="background:#fef9e7;">🎓</div>
+          <div class="stat-body"><div class="stat-value" data-count="3247">0</div><div class="stat-label">Total Students</div><div class="stat-change up">↑ 148 new this year</div></div>
+        </div>
+        <div class="stat-card animate delay-2" style="border-top:3px solid var(--success);">
+          <div class="stat-icon" style="background:#dcfce7;">👩‍🏫</div>
+          <div class="stat-body"><div class="stat-value" data-count="182">0</div><div class="stat-label">Total Staff</div><div class="stat-change up">↑ 8 new joins</div></div>
+        </div>
+        <div class="stat-card animate delay-3" style="border-top:3px solid var(--danger);">
+          <div class="stat-icon" style="background:#fee2e2;">📋</div>
+          <div class="stat-body"><div class="stat-value" data-count="12">0</div><div class="stat-label">Pending Admissions</div><div class="stat-change">Awaiting review</div></div>
+        </div>
+        <div class="stat-card animate delay-4" style="border-top:3px solid var(--info);">
+          <div class="stat-icon" style="background:#e0f2fe;">💰</div>
+          <div class="stat-body"><div class="stat-value">₹1.4Cr</div><div class="stat-label">Fee Collected (YTD)</div><div class="stat-change down">↓ ₹12L overdue</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2 mb-24">
+        <!-- QUICK STATS -->
+        <div class="card animate">
+          <div class="card-header"><h3>📊 Today's Snapshot</h3><span class="badge badge-gold">Live</span></div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="flex-between">
+                <div><div class="fw-600">Student Attendance Today</div><div class="text-muted text-sm">3,089 of 3,247 present</div></div>
+                <div id="att-circ" data-circ="95" style="position:relative;width:60px;height:60px;"><svg width="60" height="60" viewBox="0 0 60 60" style="transform:rotate(-90deg)"><circle cx="30" cy="30" r="24" fill="none" stroke="#f0ead8" stroke-width="5"/><circle cx="30" cy="30" r="24" fill="none" stroke="#22863a" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="7.54" stroke-linecap="round"/></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">95%</div></div>
+              </div>
+              <div class="flex-between">
+                <div><div class="fw-600">Staff Present</div><div class="text-muted text-sm">176 of 182 present</div></div>
+                <span class="badge badge-success">96.7%</span>
+              </div>
+              <div class="flex-between">
+                <div><div class="fw-600">Classes in Session</div><div class="text-muted text-sm">Currently active</div></div>
+                <span class="badge badge-info">42 of 48</span>
+              </div>
+              <div class="flex-between">
+                <div><div class="fw-600">Pending Leave Requests</div><div class="text-muted text-sm">Staff & Students</div></div>
+                <button class="btn btn-gold btn-sm" onclick="document.querySelector('[data-page=leaves]').click()">Review 5 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALERTS -->
+        <div class="card animate">
+          <div class="card-header"><h3>🚨 Action Required</h3><span class="badge badge-danger">5</span></div>
+          <div class="card-body">
+            <div class="alert alert-danger"><span>⚠</span><div><strong>12 Pending Admissions</strong> — Applications awaiting principal approval.</div></div>
+            <div class="alert alert-warning"><span>⚠</span><div><strong>₹12L Fee Overdue</strong> — 84 students have unpaid Q4 fees.</div></div>
+            <div class="alert alert-info"><span>ℹ</span><div><strong>Mid-Term Exam</strong> — Exam schedule needs to be published for all classes.</div></div>
+            <div class="alert alert-warning"><span>⚠</span><div><strong>5 Staff Leave Requests</strong> — Pending approval before Feb 20.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEE + ADMISSIONS CHARTS -->
+      <div class="grid-2 mb-24">
+        <div class="card">
+          <div class="card-header"><h3>💰 Fee Collection Status</h3></div>
+          <div class="card-body">
+            <div class="fee-summary mb-16">
+              <div class="fee-stat"><div class="fs-amount text-success">₹1.4Cr</div><div class="fs-label">Collected</div></div>
+              <div class="fee-stat"><div class="fs-amount text-danger">₹12L</div><div class="fs-label">Overdue</div></div>
+              <div class="fee-stat"><div class="fs-amount">₹1.52Cr</div><div class="fs-label">Total Expected</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div class="flex-between mb-4"><span class="text-sm fw-600">Q1</span><span class="text-sm text-success">100% collected</span></div><div class="progress"><div class="progress-bar success" style="width:100%"></div></div></div>
+              <div><div class="flex-between mb-4"><span class="text-sm fw-600">Q2</span><span class="text-sm text-success">98% collected</span></div><div class="progress"><div class="progress-bar success" style="width:98%"></div></div></div>
+              <div><div class="flex-between mb-4"><span class="text-sm fw-600">Q3</span><span class="text-sm text-warning">94% collected</span></div><div class="progress"><div class="progress-bar" style="width:94%;background:var(--warning)"></div></div></div>
+              <div><div class="flex-between mb-4"><span class="text-sm fw-600">Q4</span><span class="text-sm text-danger">68% collected</span></div><div class="progress"><div class="progress-bar danger" style="width:68%"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>📋 Recent Admission Applications</h3><button class="btn btn-gold btn-sm" onclick="document.querySelector('[data-page=admissions]').click()">View All</button></div>
+          <div class="card-body">
+            <table class="table">
+              <thead><tr><th>Applicant</th><th>Class</th><th>Applied</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td class="fw-600">Ananya Verma</td><td>Class I</td><td>Feb 17</td><td><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" onclick="showToast('Application approved!','success')">✓</button><button class="btn btn-danger btn-sm" onclick="showToast('Application rejected','error')">✕</button></div></td></tr>
+                <tr><td class="fw-600">Rohan Kapoor</td><td>Class VI</td><td>Feb 16</td><td><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" onclick="showToast('Application approved!','success')">✓</button><button class="btn btn-danger btn-sm" onclick="showToast('Application rejected','error')">✕</button></div></td></tr>
+                <tr><td class="fw-600">Sneha Jain</td><td>Class XI (Science)</td><td>Feb 15</td><td><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" onclick="showToast('Application approved!','success')">✓</button><button class="btn btn-danger btn-sm" onclick="showToast('Application rejected','error')">✕</button></div></td></tr>
+                <tr><td class="fw-600">Kiran Patel</td><td>Class IX</td><td>Feb 14</td><td><span class="badge badge-warning">Under Review</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLASS OVERVIEW -->
+      <div class="card">
+        <div class="card-header"><h3>🏫 Class-wise Overview</h3><button class="btn btn-outline btn-sm" onclick="showToast('Report exported!','success')">⬇ Export</button></div>
+        <div class="card-body">
+          <table class="table">
+            <thead><tr><th>Class</th><th>Sections</th><th>Students</th><th>Avg. Attendance</th><th>Avg. Marks</th><th>Class Teacher</th><th>Fee Status</th></tr></thead>
+            <tbody>
+              <tr><td class="fw-600">Class X</td><td>A, B, C</td><td>96</td><td><span class="badge badge-success">93%</span></td><td>84.2%</td><td>Ms. D'Souza</td><td><span class="badge badge-success">95% paid</span></td></tr>
+              <tr><td class="fw-600">Class IX</td><td>A, B</td><td>68</td><td><span class="badge badge-success">91%</span></td><td>81.5%</td><td>Mr. Rao</td><td><span class="badge badge-warning">88% paid</span></td></tr>
+              <tr><td class="fw-600">Class VIII</td><td>A, B, C</td><td>95</td><td><span class="badge badge-success">94%</span></td><td>79.8%</td><td>Mrs. Kumar</td><td><span class="badge badge-success">92% paid</span></td></tr>
+              <tr><td class="fw-600">Class VII</td><td>A, B</td><td>62</td><td><span class="badge badge-warning">88%</span></td><td>76.3%</td><td>Mr. Gupta</td><td><span class="badge badge-danger">74% paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ADMISSIONS ═══ -->
+    <div class="dash-page" id="page-admissions" style="display:none;">
+      <div class="page-title"><h1>📋 Admissions Management</h1><p>Academic Year 2025–26</p></div>
+      <div class="grid-4 mb-24">
+        <div class="stat-card"><div class="stat-icon" style="background:#fef9e7;">📥</div><div class="stat-body"><div class="stat-value">47</div><div class="stat-label">Applications Received</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#dcfce7;">✅</div><div class="stat-body"><div class="stat-value">29</div><div class="stat-label">Approved</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fee2e2;">❌</div><div class="stat-body"><div class="stat-value">6</div><div class="stat-label">Rejected</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fef3c7;">⏳</div><div class="stat-body"><div class="stat-value">12</div><div class="stat-label">Under Review</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex;gap:12px;">
+            <input type="text" class="form-control" placeholder="🔍 Search applicant..." style="width:220px;">
+            <select class="form-control" style="width:auto;"><option>All Classes</option><option>Class I</option><option>Class VI</option><option>Class IX</option><option>Class XI</option></select>
+            <select class="form-control" style="width:auto;"><option>All Status</option><option>Pending</option><option>Approved</option><option>Rejected</option></select>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('new-admission-modal')">+ New Admission</button>
+        </div>
+        <div class="card-body">
+          <table class="table">
+            <thead><tr><th>App. No.</th><th>Name</th><th>Class</th><th>DOB</th><th>Applied</th><th>Parent</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>#ADM001</td><td class="fw-600">Ananya Verma</td><td>Class I</td><td>Mar 2019</td><td>Feb 17</td><td>Mr. Arun Verma</td><td><span class="badge badge-warning">Pending</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" onclick="showToast('Approved!','success')">✓ Approve</button><button class="btn btn-danger btn-sm" onclick="showToast('Rejected','error')">✕</button></div></td></tr>
+              <tr><td>#ADM002</td><td class="fw-600">Rohan Kapoor</td><td>Class VI</td><td>Jan 2014</td><td>Feb 16</td><td>Mrs. Sunita Kapoor</td><td><span class="badge badge-warning">Pending</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" onclick="showToast('Approved!','success')">✓ Approve</button><button class="btn btn-danger btn-sm" onclick="showToast('Rejected','error')">✕</button></div></td></tr>
+              <tr><td>#ADM003</td><td class="fw-600">Sneha Jain</td><td>Class XI (Sci)</td><td>Jun 2008</td><td>Feb 15</td><td>Mr. Vivek Jain</td><td><span class="badge badge-success">Approved</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Enrollment letter sent!','success')">Send Letter</button></td></tr>
+              <tr><td>#ADM004</td><td class="fw-600">Kiran Patel</td><td>Class IX</td><td>Sep 2010</td><td>Feb 14</td><td>Mrs. Hema Patel</td><td><span class="badge badge-info">Interview</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Interview scheduled!','info')">Schedule</button></td></tr>
+              <tr><td>#ADM005</td><td class="fw-600">Dev Sharma</td><td>Class III</td><td>Dec 2016</td><td>Feb 13</td><td>Mr. Prakash Sharma</td><td><span class="badge badge-danger">Rejected</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Rejection letter sent','info')">Notify</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ALL STUDENTS ═══ -->
+    <div class="dash-page" id="page-students" style="display:none;">
+      <div class="page-title"><h1>🎓 All Students</h1><p>3,247 students enrolled</p></div>
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex;gap:12px;">
+            <input type="text" class="form-control" placeholder="🔍 Search student..." style="width:220px;">
+            <select class="form-control" style="width:auto;"><option>All Classes</option><option>Class X</option><option>Class IX</option><option>Class VIII</option></select>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="showToast('Export ready!','success')">⬇ Export Excel</button>
+            <button class="btn btn-primary btn-sm" onclick="openModal('new-student-modal')">+ Add Student</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <table class="table">
+            <thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Roll</th><th>Attendance</th><th>Avg.</th><th>Fee Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>STU-001</td><td class="fw-600">Aaditi Sharma</td><td>X-B</td><td>1</td><td>96%</td><td>91</td><td><span class="badge badge-success">Paid</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Profile opened','info')">View</button></td></tr>
+              <tr><td>STU-002</td><td class="fw-600">Arjun Mehta</td><td>X-B</td><td>2</td><td>88%</td><td>83</td><td><span class="badge badge-warning">Partial</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Profile opened','info')">View</button></td></tr>
+              <tr><td>STU-042</td><td class="fw-600">Riya Arora</td><td>X-B</td><td>15</td><td>92%</td><td>86</td><td><span class="badge badge-danger">Overdue</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Profile opened','info')">View</button></td></tr>
+              <tr><td>STU-108</td><td class="fw-600">Divya Nair</td><td>IX-A</td><td>8</td><td>98%</td><td>95</td><td><span class="badge badge-success">Paid</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Profile opened','info')">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TEACHERS ═══ -->
+    <div class="dash-page" id="page-teachers" style="display:none;">
+      <div class="page-title"><h1>👩‍🏫 Teacher Management</h1><p>136 teaching staff members</p></div>
+      <div class="card">
+        <div class="card-header"><h3>All Teachers</h3><button class="btn btn-primary btn-sm" onclick="openModal('new-teacher-modal')">+ Add Teacher</button></div>
+        <div class="card-body">
+          <table class="table">
+            <thead><tr><th>ID</th><th>Name</th><th>Subject</th><th>Classes</th><th>Experience</th><th>Qualification</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>TCH-015</td><td class="fw-600">Mr. Rahul Sharma</td><td>Mathematics</td><td>X-A, X-B, IX-A, IX-B</td><td>12 yrs</td><td>M.Sc., B.Ed.</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Profile opened','info')">View</button></td></tr>
+              <tr><td>TCH-022</td><td class="fw-600">Ms. Anita Patel</td><td>English</td><td>X-B, IX-A</td><td>8 yrs</td><td>M.A. English, B.Ed.</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Profile opened','info')">View</button></td></tr>
+              <tr><td>TCH-031</td><td class="fw-600">Dr. Suresh Kumar</td><td>Science</td><td>X-A, X-B, X-C</td><td>15 yrs</td><td>Ph.D. Physics</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Profile opened','info')">View</button></td></tr>
+              <tr><td>TCH-045</td><td class="fw-600">Mrs. Kavitha Gupta</td><td>Social Science</td><td>X-B, IX-B</td><td>6 yrs</td><td>M.A. History, B.Ed.</td><td><span class="badge badge-warning">On Leave</span></td><td><button class="btn btn-outline btn-sm" onclick="showToast('Profile opened','info')">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FEE MANAGEMENT ═══ -->
+    <div class="dash-page" id="page-fees" style="display:none;">
+      <div class="page-title"><h1>💳 Fee Management</h1></div>
+      <div class="grid-4 mb-24">
+        <div class="stat-card"><div class="stat-icon" style="background:#dcfce7;">💰</div><div class="stat-body"><div class="stat-value">₹1.4Cr</div><div class="stat-label">Collected YTD</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fee2e2;">⚠</div><div class="stat-body"><div class="stat-value">₹12L</div><div class="stat-label">Outstanding</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#e0f2fe;">👥</div><div class="stat-body"><div class="stat-value">84</div><div class="stat-label">Defaulters</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fef9e7;">📊</div><div class="stat-body"><div class="stat-value">92%</div><div class="stat-label">Collection Rate</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Fee Defaulters</h3><button class="btn btn-gold btn-sm" onclick="showToast('Reminder SMS sent to all!','success')">📱 Send Reminders</button></div>
+        <div class="card-body">
+          <table class="table"><thead><tr><th>Student</th><th>Class</th><th>Overdue</th><th>Since</th><th>Parent Contact</th><th>Action</th></tr></thead><tbody>
+            <tr><td class="fw-600">Riya Arora</td><td>X-B</td><td class="text-danger fw-600">₹15,500</td><td>Jan 15</td><td>98765 43210</td><td><button class="btn btn-outline btn-sm" onclick="showToast('Reminder sent!','success')">Send Reminder</button></td></tr>
+            <tr><td class="fw-600">Kartik Singh</td><td>X-B</td><td class="text-danger fw-600">₹31,000</td><td>Oct 15</td><td>87654 32109</td><td><button class="btn btn-danger btn-sm" onclick="showToast('Escalated!','warning')">Escalate</button></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ NOTICES ═══ -->
+    <div class="dash-page" id="page-notices" style="display:none;">
+      <div class="page-title"><h1>📢 Notices & Circulars</h1></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Create Notice</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-control" placeholder="Notice title..."></div>
+            <div class="form-group"><label class="form-label">Category</label><select class="form-control"><option>General</option><option>Academic</option><option>Exam</option><option>Fee</option><option>Event</option><option>Holiday</option></select></div>
+            <div class="form-group"><label class="form-label">Content</label><textarea class="form-control" rows="5" placeholder="Write the notice content here..."></textarea></div>
+            <div class="form-group"><label class="form-label">Send To</label><div style="display:flex;gap:16px;flex-wrap:wrap;"><label><input type="checkbox" checked> Students</label><label><input type="checkbox" checked> Parents</label><label><input type="checkbox"> Teachers</label><label><input type="checkbox"> All</label></div></div>
+            <div class="form-group"><label class="form-label">Attach File</label><input type="file" class="form-control"></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showToast('Notice published!','success')">📢 Publish Notice</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Published Notices</h3></div>
+          <div class="card-body">
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--danger)"></div><div class="ann-body"><div class="ann-title">Mid-Term Exam Schedule 2025</div><div class="ann-meta">Feb 15 · Sent to All</div></div></div>
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--success)"></div><div class="ann-body"><div class="ann-title">Annual Day Invitation — Feb 28</div><div class="ann-meta">Feb 12 · Parents & Students</div></div></div>
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--info)"></div><div class="ann-body"><div class="ann-title">Q4 Fee Reminder</div><div class="ann-meta">Feb 10 · Parents</div></div></div>
+            <div class="announcement-item"><div class="ann-dot" style="background:var(--gold)"></div><div class="ann-body"><div class="ann-title">Republic Day Holiday — Jan 26</div><div class="ann-meta">Jan 22 · All</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SETTINGS ═══ -->
+    <div class="dash-page" id="page-settings" style="display:none;">
+      <div class="page-title"><h1>⚙️ System Settings</h1></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><h3>School Information</h3></div><div class="card-body">
+          <div class="form-group"><label class="form-label">School Name</label><input type="text" class="form-control" value="Evergreen Academy"></div>
+          <div class="form-group"><label class="form-label">Affiliation</label><input type="text" class="form-control" value="CBSE — Affiliation No. 1234567"></div>
+          <div class="form-group"><label class="form-label">Principal</label><input type="text" class="form-control" value="Dr. Margaret Singh"></div>
+          <div class="form-group"><label class="form-label">Contact Email</label><input type="email" class="form-control" value="info@evergreenacademy.edu"></div>
+          <div class="form-group"><label class="form-label">Phone</label><input type="text" class="form-control" value="+1 (800) 555-0192"></div>
+          <button class="btn btn-primary" onclick="showToast('Settings saved!','success')">💾 Save Changes</button>
+        </div></div>
+        <div class="card"><div class="card-header"><h3>Academic Year</h3></div><div class="card-body">
+          <div class="form-group"><label class="form-label">Current Academic Year</label><select class="form-control"><option>2024–25 (Active)</option><option>2025–26 (Upcoming)</option></select></div>
+          <div class="form-group"><label class="form-label">School Timings</label><div class="grid-2" style="gap:14px;"><input type="time" class="form-control" value="08:00"><input type="time" class="form-control" value="14:00"></div></div>
+          <div class="form-group"><label class="form-label">SMS Notifications</label><div style="display:flex;align-items:center;gap:8px;"><input type="checkbox" checked> Enable SMS alerts to parents</div></div>
+          <div class="form-group"><label class="form-label">Email Notifications</label><div style="display:flex;align-items:center;gap:8px;"><input type="checkbox" checked> Enable Email alerts</div></div>
+          <button class="btn btn-primary" onclick="showToast('Settings saved!','success')">💾 Save</button>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- GENERIC STUBS -->
+    <div class="dash-page" id="page-analytics" style="display:none;"><div class="page-title"><h1>📈 Analytics & Reports</h1></div><div class="grid-4 mb-24"><div class="stat-card"><div class="stat-icon" style="background:#dcfce7;">📊</div><div class="stat-body"><div class="stat-value">86.2%</div><div class="stat-label">School Average</div></div></div><div class="stat-card"><div class="stat-icon" style="background:#e0f2fe;">✅</div><div class="stat-body"><div class="stat-value">92.4%</div><div class="stat-label">Avg Attendance</div></div></div><div class="stat-card"><div class="stat-icon" style="background:#fef9e7;">🏆</div><div class="stat-body"><div class="stat-value">96.4%</div><div class="stat-label">Board Results</div></div></div><div class="stat-card"><div class="stat-icon" style="background:#fce7f3;">💰</div><div class="stat-body"><div class="stat-value">92%</div><div class="stat-label">Fee Collection</div></div></div></div><div class="card"><div class="card-body"><div class="alert alert-info"><span>📊</span><div>Full analytics charts, graphs, and exportable reports will be available here. Click Export to download any report.</div></div><div style="display:flex;gap:12px;flex-wrap:wrap;"><button class="btn btn-outline" onclick="showToast('Report exported!','success')">📥 Attendance Report</button><button class="btn btn-outline" onclick="showToast('Report exported!','success')">📥 Academic Report</button><button class="btn btn-outline" onclick="showToast('Report exported!','success')">📥 Fee Report</button><button class="btn btn-outline" onclick="showToast('Report exported!','success')">📥 Staff Report</button></div></div></div></div>
+    <div class="dash-page" id="page-classes" style="display:none;"><div class="page-title"><h1>🏫 Classes & Sections</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Class</th><th>Sections</th><th>Students</th><th>Class Teacher</th><th>Room</th></tr></thead><tbody><tr><td class="fw-600">Class X</td><td>A, B, C</td><td>96</td><td>Ms. D'Souza, Mr. Rao, Mrs. Nair</td><td>201, 202, 203</td></tr><tr><td class="fw-600">Class IX</td><td>A, B</td><td>68</td><td>Mr. Gupta, Ms. Singh</td><td>105, 106</td></tr><tr><td class="fw-600">Class VIII</td><td>A, B, C</td><td>95</td><td>Mrs. Kumar, Mr. Das, Ms. Verma</td><td>301, 302, 303</td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-attendance" style="display:none;"><div class="page-title"><h1>✅ Attendance Reports</h1></div><div class="card"><div class="card-body"><div class="grid-4 mb-24"><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount text-success">95%</div><div class="fs-label">Today Overall</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">92%</div><div class="fs-label">Monthly Avg.</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount text-danger">48</div><div class="fs-label">Absent Today</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">12</div><div class="fs-label">Chronic Absentees</div></div></div><button class="btn btn-gold" onclick="showToast('Report downloaded!','success')">⬇ Download Attendance Report</button></div></div></div>
+    <div class="dash-page" id="page-results" style="display:none;"><div class="page-title"><h1>📊 Exam Results</h1></div><div class="card"><div class="card-body"><div class="alert alert-info"><span>ℹ</span><div>Mid-Term results will be available after March 20. Term 1 results are published.</div></div><button class="btn btn-gold" onclick="showToast('Results published!','success')">📢 Publish Results</button></div></div></div>
+    <div class="dash-page" id="page-idcards" style="display:none;"><div class="page-title"><h1>🪪 ID Cards</h1></div><div class="card"><div class="card-body"><div class="form-group"><label class="form-label">Select Class</label><select class="form-control"><option>Class X-B</option><option>Class IX-A</option><option>All Classes</option></select></div><button class="btn btn-primary" onclick="showToast('ID Cards generated!','success')">🖨 Generate & Print ID Cards</button></div></div></div>
+    <div class="dash-page" id="page-staff" style="display:none;"><div class="page-title"><h1>👥 Non-Teaching Staff</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Department</th><th>Status</th></tr></thead><tbody><tr><td>NTS-001</td><td class="fw-600">Mr. Rajan Singh</td><td>Bus Driver</td><td>Transport</td><td><span class="badge badge-success">Active</span></td></tr><tr><td>NTS-012</td><td class="fw-600">Mrs. Kavita Devi</td><td>Office Admin</td><td>Administration</td><td><span class="badge badge-success">Active</span></td></tr><tr><td>NTS-025</td><td class="fw-600">Mr. Suresh Babu</td><td>Security Guard</td><td>Security</td><td><span class="badge badge-success">Active</span></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-payroll" style="display:none;"><div class="page-title"><h1>💰 Payroll Management</h1></div><div class="card"><div class="card-body"><div class="grid-3 mb-24"><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">₹42L</div><div class="fs-label">Monthly Payroll</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount text-success">182</div><div class="fs-label">Staff Members</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount text-warning">3</div><div class="fs-label">Pending Approvals</div></div></div><button class="btn btn-primary" onclick="showToast('Payroll processed!','success')">💸 Process Feb 2025 Payroll</button></div></div></div>
+    <div class="dash-page" id="page-leaves" style="display:none;"><div class="page-title"><h1>📄 Leave Management</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Staff Member</th><th>Role</th><th>Type</th><th>Period</th><th>Reason</th><th>Action</th></tr></thead><tbody><tr><td class="fw-600">Mrs. Kavitha Gupta</td><td>Teacher</td><td>Medical</td><td>Feb 18–20</td><td>Surgery Recovery</td><td><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" onclick="showToast('Approved!','success')">✓</button><button class="btn btn-danger btn-sm" onclick="showToast('Rejected','error')">✕</button></div></td></tr><tr><td class="fw-600">Mr. Suresh Babu</td><td>Security</td><td>Casual</td><td>Feb 22</td><td>Personal</td><td><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" onclick="showToast('Approved!','success')">✓</button><button class="btn btn-danger btn-sm" onclick="showToast('Rejected','error')">✕</button></div></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-timetable" style="display:none;"><div class="page-title"><h1>📅 Master Timetable</h1></div><div class="card"><div class="card-body"><div class="alert alert-info"><span>📅</span><div>Master timetable editor — drag and drop classes to rearrange. Click any slot to assign a teacher.</div></div><button class="btn btn-primary" onclick="showToast('Timetable saved!','success')">💾 Save Timetable</button><button class="btn btn-gold" style="margin-left:10px;" onclick="showToast('Published to all!','success')">📢 Publish</button></div></div></div>
+    <div class="dash-page" id="page-exams" style="display:none;"><div class="page-title"><h1>📋 Exam Management</h1></div><div class="card"><div class="card-body"><div class="grid-3 mb-16"><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">Mar 10</div><div class="fs-label">Exam Start</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">Mar 20</div><div class="fs-label">Exam End</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">12</div><div class="fs-label">Papers Pending</div></div></div><div style="display:flex;gap:10px;"><button class="btn btn-primary" onclick="showToast('Schedule published!','success')">📢 Publish Schedule</button><button class="btn btn-gold" onclick="showToast('Admit cards generated!','success')">🪪 Generate Admit Cards</button></div></div></div></div>
+    <div class="dash-page" id="page-library" style="display:none;"><div class="page-title"><h1>📚 Library Management</h1></div><div class="card"><div class="card-body"><div class="grid-4 mb-16"><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">8,420</div><div class="fs-label">Total Books</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">342</div><div class="fs-label">Issued</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount text-danger">18</div><div class="fs-label">Overdue</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">120</div><div class="fs-label">New This Month</div></div></div><button class="btn btn-primary" onclick="showToast('Book added!','success')">+ Add Book</button></div></div></div>
+    <div class="dash-page" id="page-calendar" style="display:none;"><div class="page-title"><h1>📆 Academic Calendar</h1></div><div class="card"><div class="card-body"><div id="mini-cal-admin" style="max-width:400px;"></div><div style="margin-top:20px;"><button class="btn btn-primary btn-sm" onclick="showToast('Calendar published!','success')">📢 Publish Calendar</button></div></div></div></div>
+    <div class="dash-page" id="page-transport" style="display:none;"><div class="page-title"><h1>🚌 Transport Management</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Bus No.</th><th>Route</th><th>Driver</th><th>Contact</th><th>Students</th><th>Status</th></tr></thead><tbody><tr><td class="fw-600">EA-Bus-01</td><td>Route 1 — Sector 5</td><td>Mr. Arun Kumar</td><td>98765 00001</td><td>38</td><td><span class="badge badge-success">Active</span></td></tr><tr><td class="fw-600">EA-Bus-07</td><td>Route 4 — Sector 12</td><td>Mr. Rajan Singh</td><td>98765 43210</td><td>42</td><td><span class="badge badge-success">Active</span></td></tr><tr><td class="fw-600">EA-Bus-12</td><td>Route 7 — Main Market</td><td>Mr. Sunil Yadav</td><td>87654 11111</td><td>35</td><td><span class="badge badge-warning">Maintenance</span></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-hostel" style="display:none;"><div class="page-title"><h1>🏠 Hostel Management</h1></div><div class="card"><div class="card-body"><div class="grid-4 mb-16"><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">200</div><div class="fs-label">Total Capacity</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">176</div><div class="fs-label">Occupied</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">24</div><div class="fs-label">Vacant</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount text-danger">3</div><div class="fs-label">Complaints</div></div></div></div></div></div>
+    <div class="dash-page" id="page-events" style="display:none;"><div class="page-title"><h1>🎉 Events Management</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Organizer</th><th>Status</th></tr></thead><tbody><tr><td class="fw-600">Annual Day 2025</td><td>Feb 28</td><td>School Auditorium</td><td>Activities Dept.</td><td><span class="badge badge-success">Confirmed</span></td></tr><tr><td class="fw-600">Parent-Teacher Meet</td><td>Mar 2</td><td>Classrooms</td><td>Academic Dept.</td><td><span class="badge badge-success">Confirmed</span></td></tr><tr><td class="fw-600">Science Exhibition</td><td>Mar 5</td><td>Science Block</td><td>Science Dept.</td><td><span class="badge badge-warning">Planning</span></td></tr></tbody></table><button class="btn btn-primary mt-16" onclick="openModal('new-event-modal')">+ Create Event</button></div></div></div>
+    <div class="dash-page" id="page-gallery" style="display:none;"><div class="page-title"><h1>🖼 Gallery Management</h1></div><div class="card"><div class="card-body"><div class="form-group"><label class="form-label">Upload Photos</label><input type="file" class="form-control" multiple></div><div class="form-group"><label class="form-label">Album</label><select class="form-control"><option>Annual Day 2025</option><option>Sports Day</option><option>Science Fair</option><option>+ Create New Album</option></select></div><button class="btn btn-primary" onclick="showToast('Photos uploaded!','success')">📤 Upload</button></div></div></div>
+    <div class="dash-page" id="page-expenses" style="display:none;"><div class="page-title"><h1>📉 Expenses</h1></div><div class="card"><div class="card-body"><div class="alert alert-info"><span>ℹ</span><div>Monthly expenses tracker. February 2025 budget utilization: 74%</div></div><table class="table"><thead><tr><th>Category</th><th>Budget</th><th>Spent</th><th>Remaining</th></tr></thead><tbody><tr><td>Staff Salaries</td><td>₹42L</td><td>₹42L</td><td>₹0</td></tr><tr><td>Maintenance</td><td>₹2L</td><td>₹1.4L</td><td>₹60K</td></tr><tr><td>Stationery</td><td>₹50K</td><td>₹32K</td><td>₹18K</td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-budget" style="display:none;"><div class="page-title"><h1>🏦 Annual Budget</h1></div><div class="card"><div class="card-body"><div class="grid-3 mb-16"><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount">₹6.2Cr</div><div class="fs-label">Annual Budget 2024–25</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount text-success">₹4.8Cr</div><div class="fs-label">Income (Fees)</div></div><div class="fee-stat" style="background:var(--cream);border-radius:10px;padding:16px;"><div class="fs-amount text-danger">₹4.1Cr</div><div class="fs-label">Expenditure</div></div></div></div></div></div>
+
+  </div>
+</main>
+</div>
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="new-admission-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>📋 New Admission</h3><button class="modal-close" onclick="closeModal('new-admission-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Student Name</label><input type="text" class="form-control" placeholder="Full name"></div>
+      <div class="grid-2" style="gap:14px;"><div class="form-group"><label class="form-label">Class Applied</label><select class="form-control"><option>Class I</option><option>Class VI</option><option>Class IX</option><option>Class XI</option></select></div><div class="form-group"><label class="form-label">Date of Birth</label><input type="date" class="form-control"></div></div>
+      <div class="form-group"><label class="form-label">Parent Name</label><input type="text" class="form-control" placeholder="Father/Mother name"></div>
+      <div class="form-group"><label class="form-label">Contact</label><input type="text" class="form-control" placeholder="Mobile number"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('new-admission-modal')">Cancel</button><button class="btn btn-primary" onclick="showToast('Application created!','success');closeModal('new-admission-modal')">Create Application</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="new-event-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>🎉 Create Event</h3><button class="modal-close" onclick="closeModal('new-event-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Event Name</label><input type="text" class="form-control" placeholder="Event title..."></div>
+      <div class="grid-2" style="gap:14px;"><div class="form-group"><label class="form-label">Date</label><input type="date" class="form-control"></div><div class="form-group"><label class="form-label">Venue</label><input type="text" class="form-control" placeholder="Location"></div></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-control" rows="3"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('new-event-modal')">Cancel</button><button class="btn btn-primary" onclick="showToast('Event created!','success');closeModal('new-event-modal')">Create Event</button></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Dashboard — Evergreen Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">⚜</div>
+    <div class="brand-text">
+      <div class="name">Evergreen Academy</div>
+      <div class="role" style="color:#7fb3e8;">Parent Portal</div>
+    </div>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar" style="background:#7fb3e8;color:var(--navy);">RA</div>
+    <div>
+      <div class="user-name">Mr. Ramesh Arora</div>
+      <div class="user-id">PAR-2024-101 · Parent of Riya (X-B)</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Overview</div>
+    <div class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></div>
+    <div class="nav-item" data-page="children"><span class="nav-icon">👧</span><span class="nav-label">My Children</span></div>
+
+    <div class="nav-section-title">Academics</div>
+    <div class="nav-item" data-page="progress"><span class="nav-icon">📊</span><span class="nav-label">Academic Progress</span></div>
+    <div class="nav-item" data-page="attendance"><span class="nav-icon">✅</span><span class="nav-label">Attendance</span></div>
+    <div class="nav-item" data-page="homework"><span class="nav-icon">📝</span><span class="nav-label">Homework Tracker</span></div>
+    <div class="nav-item" data-page="exams"><span class="nav-icon">📋</span><span class="nav-label">Exam Schedule</span></div>
+    <div class="nav-item" data-page="results"><span class="nav-icon">🏆</span><span class="nav-label">Results & Report Cards</span></div>
+
+    <div class="nav-section-title">Financials</div>
+    <div class="nav-item" data-page="fees"><span class="nav-icon">💰</span><span class="nav-label">Fee Payment</span><span class="nav-badge">!</span></div>
+    <div class="nav-item" data-page="receipts"><span class="nav-icon">🧾</span><span class="nav-label">Receipts</span></div>
+
+    <div class="nav-section-title">Communication</div>
+    <div class="nav-item" data-page="messages"><span class="nav-icon">💬</span><span class="nav-label">Messages</span><span class="nav-badge">2</span></div>
+    <div class="nav-item" data-page="ptm"><span class="nav-icon">🤝</span><span class="nav-label">Parent-Teacher Meet</span></div>
+    <div class="nav-item" data-page="notices"><span class="nav-icon">📢</span><span class="nav-label">Notices & Circulars</span></div>
+    <div class="nav-item" data-page="leave"><span class="nav-icon">📄</span><span class="nav-label">Leave Application</span></div>
+
+    <div class="nav-section-title">School Info</div>
+    <div class="nav-item" data-page="events"><span class="nav-icon">🎉</span><span class="nav-label">Events</span></div>
+    <div class="nav-item" data-page="transport"><span class="nav-icon">🚌</span><span class="nav-label">Transport</span></div>
+    <div class="nav-item" data-page="gallery"><span class="nav-icon">🖼</span><span class="nav-label">Gallery</span></div>
+    <div class="nav-item" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">My Profile</span></div>
+  </nav>
+  <div class="sidebar-bottom">
+    <a href="login.html"><button class="logout-btn">🚪 Sign Out</button></a>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2 id="page-title">Dashboard</h2>
+      <div class="breadcrumb" id="page-breadcrumb">Dashboard / Overview</div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-action" onclick="showToast('2 unread messages','info')" style="position:relative;">🔔<span class="notif-dot"></span></button>
+      <div class="topbar-profile">
+        <div class="avatar" style="background:#0a1628;color:#7fb3e8;">RA</div>
+        <div>
+          <div class="profile-name">Ramesh Arora</div>
+          <div class="profile-role">Parent · PAR-2024-101</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="dash-page" id="page-dashboard">
+      <div class="page-title animate">
+        <h1>Welcome, Mr. Arora 👋</h1>
+        <p>Here's a quick overview of Riya's academic standing today</p>
+      </div>
+
+      <!-- CHILD SNAPSHOT -->
+      <div class="card animate mb-24" style="border-left:5px solid var(--gold);">
+        <div class="card-body" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+          <div style="width:64px;height:64px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:var(--navy);flex-shrink:0;">RA</div>
+          <div style="flex:1;">
+            <h3>Riya Arora</h3>
+            <div class="text-muted text-sm">Class X-B · Roll No. 15 · STU-2024-042</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
+              <span class="badge badge-success">Attendance: 92%</span>
+              <span class="badge badge-gold">Average: 86.4%</span>
+              <span class="badge badge-info">Rank: 8th</span>
+              <span class="badge badge-warning">3 Homework Pending</span>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="document.querySelector('[data-page=progress]').click()">View Full Report →</button>
+        </div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="grid-4 mb-24">
+        <div class="stat-card animate delay-1">
+          <div class="stat-icon" style="background:#dcfce7;">✅</div>
+          <div class="stat-body"><div class="stat-value">92%</div><div class="stat-label">Attendance</div><div class="stat-change up">↑ Above 75% minimum</div></div>
+        </div>
+        <div class="stat-card animate delay-2">
+          <div class="stat-icon" style="background:#e0f2fe;">📊</div>
+          <div class="stat-body"><div class="stat-value">86.4%</div><div class="stat-label">Academic Average</div><div class="stat-change up">↑ 2.1% this term</div></div>
+        </div>
+        <div class="stat-card animate delay-3">
+          <div class="stat-icon" style="background:#fee2e2;">💰</div>
+          <div class="stat-body"><div class="stat-value">₹8,000</div><div class="stat-label">Fee Pending</div><div class="stat-change down">↓ Q4 overdue</div></div>
+        </div>
+        <div class="stat-card animate delay-4">
+          <div class="stat-icon" style="background:#fef3c7;">💬</div>
+          <div class="stat-body"><div class="stat-value">2</div><div class="stat-label">Unread Messages</div><div class="stat-change">From teachers</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- RECENT PERFORMANCE -->
+        <div class="card animate">
+          <div class="card-header"><h3>📊 Subject Performance</h3><span class="badge badge-gold">Term 1</span></div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div><div class="flex-between mb-4"><span class="text-sm fw-600">Mathematics</span><span class="text-sm"><strong>92</strong>/100</span></div><div class="progress"><div class="progress-bar" style="width:92%"></div></div></div>
+              <div><div class="flex-between mb-4"><span class="text-sm fw-600">Science</span><span class="text-sm"><strong>88</strong>/100</span></div><div class="progress"><div class="progress-bar navy" style="width:88%"></div></div></div>
+              <div><div class="flex-between mb-4"><span class="text-sm fw-600">English</span><span class="text-sm"><strong>85</strong>/100</span></div><div class="progress"><div class="progress-bar success" style="width:85%"></div></div></div>
+              <div><div class="flex-between mb-4"><span class="text-sm fw-600">Social Science</span><span class="text-sm"><strong>79</strong>/100</span></div><div class="progress"><div class="progress-bar" style="width:79%;background:var(--warning)"></div></div></div>
+              <div><div class="flex-between mb-4"><span class="text-sm fw-600">Hindi</span><span class="text-sm"><strong>84</strong>/100</span></div><div class="progress"><div class="progress-bar" style="width:84%;background:#8b5cf6"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CALENDAR + PENDING FEES -->
+        <div>
+          <div class="card mb-24 animate">
+            <div class="card-header"><h3>💰 Fee Dues</h3><button class="btn btn-gold btn-sm" onclick="document.querySelector('[data-page=fees]').click()">Pay Now</button></div>
+            <div class="card-body">
+              <div class="alert alert-danger"><span>⚠</span><div><strong>Q4 Fee Overdue</strong> — ₹15,500 due since Jan 15, 2025. Late fees may apply.</div></div>
+              <table class="table"><thead><tr><th>Item</th><th>Amount</th><th>Due</th></tr></thead><tbody>
+                <tr><td>Q4 Tuition + Dev.</td><td>₹12,500</td><td>Jan 15</td></tr>
+                <tr><td>Q4 Transport</td><td>₹3,000</td><td>Jan 15</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="card animate">
+            <div class="card-header"><h3>📢 Recent Notices</h3></div>
+            <div class="card-body">
+              <div class="announcement-item"><div class="ann-dot" style="background:var(--danger)"></div><div class="ann-body"><div class="ann-title">Mid-Term Exam Schedule Out</div><div class="ann-meta">Feb 15 · Exams: Mar 10–20</div></div></div>
+              <div class="announcement-item"><div class="ann-dot" style="background:var(--success)"></div><div class="ann-body"><div class="ann-title">Annual Day on Feb 28</div><div class="ann-meta">Feb 12 · Families invited</div></div></div>
+              <div class="announcement-item"><div class="ann-dot" style="background:var(--info)"></div><div class="ann-body"><div class="ann-title">PTM Scheduled for Mar 2</div><div class="ann-meta">Feb 10 · Book your slot</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CHILDREN ═══ -->
+    <div class="dash-page" id="page-children" style="display:none;">
+      <div class="page-title"><h1>👧 My Children</h1></div>
+      <div class="card">
+        <div class="card-body">
+          <div style="display:flex;align-items:center;gap:20px;padding:20px;background:var(--cream);border-radius:12px;">
+            <div style="width:70px;height:70px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--navy);">RA</div>
+            <div style="flex:1;">
+              <h3>Riya Arora</h3>
+              <div class="text-muted text-sm">Class X-B · Roll 15 · STU-2024-042</div>
+              <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;">
+                <span class="badge badge-success">Active</span>
+                <span class="badge badge-gold">Attendance: 92%</span>
+                <span class="badge badge-info">Avg: 86.4%</span>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="document.querySelector('[data-page=progress]').click()">View Details</button>
+          </div>
+          <div style="text-align:center;margin-top:24px;padding:20px;border:2px dashed var(--border);border-radius:12px;color:var(--muted);">
+            <div style="font-size:32px;margin-bottom:8px;">➕</div>
+            <div>Add another child's account</div>
+            <button class="btn btn-outline btn-sm mt-16" onclick="showToast('Contact admin to link another child','info')">Link Child</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROGRESS ═══ -->
+    <div class="dash-page" id="page-progress" style="display:none;">
+      <div class="page-title"><h1>📊 Academic Progress — Riya</h1></div>
+      <div class="card mb-24">
+        <div class="card-header"><h3>Term 1 Result Card</h3><button class="btn btn-gold btn-sm" onclick="showToast('Report downloaded!','success')">⬇ Download</button></div>
+        <div class="card-body">
+          <table class="table"><thead><tr><th>Subject</th><th>FA1</th><th>FA2</th><th>SA1</th><th>Total</th><th>Grade</th><th>Remarks</th></tr></thead><tbody>
+            <tr><td class="fw-600">Mathematics</td><td>9</td><td>8</td><td>75</td><td><strong>92</strong></td><td><span class="badge badge-success">A1</span></td><td>Excellent</td></tr>
+            <tr><td class="fw-600">Science</td><td>8</td><td>9</td><td>71</td><td><strong>88</strong></td><td><span class="badge badge-success">A1</span></td><td>Very Good</td></tr>
+            <tr><td class="fw-600">English</td><td>8</td><td>8</td><td>69</td><td><strong>85</strong></td><td><span class="badge badge-success">A2</span></td><td>Good</td></tr>
+            <tr><td class="fw-600">Social Science</td><td>7</td><td>7</td><td>65</td><td><strong>79</strong></td><td><span class="badge badge-warning">B1</span></td><td>Needs improvement</td></tr>
+            <tr><td class="fw-600">Hindi</td><td>8</td><td>8</td><td>68</td><td><strong>84</strong></td><td><span class="badge badge-success">A2</span></td><td>Good</td></tr>
+          </tbody></table>
+          <div style="margin-top:16px;padding:16px;background:var(--cream);border-radius:10px;">
+            <div class="fw-600">Overall: 519/600 · 86.5% · Grade A1 · Class Rank: 8th</div>
+            <div class="text-muted text-sm mt-4">Class Teacher: Ms. Veronica D'Souza · "Riya is a diligent student with great potential."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ATTENDANCE ═══ -->
+    <div class="dash-page" id="page-attendance" style="display:none;">
+      <div class="page-title"><h1>✅ Riya's Attendance</h1></div>
+      <div class="grid-4 mb-24">
+        <div class="stat-card"><div class="stat-icon" style="background:#dcfce7;">✅</div><div class="stat-body"><div class="stat-value">92%</div><div class="stat-label">Attendance</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#e0f2fe;">📅</div><div class="stat-body"><div class="stat-value">138</div><div class="stat-label">Present</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fee2e2;">❌</div><div class="stat-body"><div class="stat-value">12</div><div class="stat-label">Absent</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fef3c7;">📋</div><div class="stat-body"><div class="stat-value">150</div><div class="stat-label">Total Days</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Absence History</h3><button class="btn btn-primary btn-sm" onclick="document.querySelector('[data-page=leave]').click()">Apply Leave</button></div>
+        <div class="card-body">
+          <table class="table"><thead><tr><th>Date</th><th>Day</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+            <tr><td>Feb 13–14</td><td>Thu–Fri</td><td>Medical (Fever)</td><td><span class="badge badge-warning">Excused — Medical</span></td></tr>
+            <tr><td>Jan 22</td><td>Wed</td><td>Family Event</td><td><span class="badge badge-info">Leave Approved</span></td></tr>
+            <tr><td>Jan 9</td><td>Thu</td><td>Unknown</td><td><span class="badge badge-danger">Unexcused</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FEE PAYMENT ═══ -->
+    <div class="dash-page" id="page-fees" style="display:none;">
+      <div class="page-title"><h1>💰 Fee Payment</h1></div>
+      <div class="alert alert-danger mb-24"><span>⚠</span><div><strong>Q4 fees are overdue.</strong> Total due: ₹15,500. Please pay immediately to avoid late charges.</div></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Outstanding Dues</h3></div>
+          <div class="card-body">
+            <table class="table"><thead><tr><th>Item</th><th>Amount</th><th>Due Date</th></tr></thead><tbody>
+              <tr><td>Q4 Tuition & Dev. Fee</td><td>₹12,500</td><td class="text-danger fw-600">Jan 15</td></tr>
+              <tr><td>Q4 Transport Fee</td><td>₹3,000</td><td class="text-danger fw-600">Jan 15</td></tr>
+              <tr style="background:var(--cream2);"><td colspan="2" class="fw-600">Total Due</td><td class="fw-600 text-danger">₹15,500</td></tr>
+            </tbody></table>
+            <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:16px;" onclick="showToast('Redirecting to payment gateway...','info')">💳 Pay ₹15,500 Now</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Fee History 2024–25</h3></div>
+          <div class="card-body">
+            <table class="table"><thead><tr><th>Quarter</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+              <tr><td>Q1 (Apr)</td><td>₹15,500</td><td><span class="badge badge-success">Paid</span></td></tr>
+              <tr><td>Q2 (Jul)</td><td>₹15,500</td><td><span class="badge badge-success">Paid</span></td></tr>
+              <tr><td>Q3 (Oct)</td><td>₹15,500</td><td><span class="badge badge-warning">Late Paid</span></td></tr>
+              <tr><td>Q4 (Jan)</td><td>₹15,500</td><td><span class="badge badge-danger">Overdue</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PARENT-TEACHER MEETING ═══ -->
+    <div class="dash-page" id="page-ptm" style="display:none;">
+      <div class="page-title"><h1>🤝 Parent-Teacher Meeting</h1></div>
+      <div class="alert alert-info mb-24"><span>📅</span><div><strong>Next PTM: March 2, 2025</strong> (Sunday) · 10 AM – 2 PM · School Premises · Please book your slot in advance.</div></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Book a Slot — March 2</h3></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label">Select Teacher</label>
+              <select class="form-control">
+                <option>Ms. Veronica D'Souza (Class Teacher)</option>
+                <option>Mr. Sharma (Mathematics)</option>
+                <option>Dr. Kumar (Science)</option>
+                <option>Ms. Patel (English)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Available Slots</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                <button class="btn btn-outline btn-sm" onclick="this.className='btn btn-gold btn-sm';showToast('Slot booked: 10:00 AM','success')">10:00 AM</button>
+                <button class="btn btn-outline btn-sm" onclick="this.className='btn btn-gold btn-sm';showToast('Slot booked: 10:15 AM','success')">10:15 AM</button>
+                <button class="btn btn-outline btn-sm" style="opacity:0.4;cursor:not-allowed;" disabled>10:30 AM</button>
+                <button class="btn btn-outline btn-sm" onclick="this.className='btn btn-gold btn-sm';showToast('Slot booked: 10:45 AM','success')">10:45 AM</button>
+                <button class="btn btn-outline btn-sm" onclick="this.className='btn btn-gold btn-sm';showToast('Slot booked: 11:00 AM','success')">11:00 AM</button>
+                <button class="btn btn-outline btn-sm" style="opacity:0.4;cursor:not-allowed;" disabled>11:15 AM</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Agenda / Topics to Discuss</label>
+              <textarea class="form-control" rows="3" placeholder="e.g. Social Science performance, study habits..."></textarea>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showToast('Meeting request submitted!','success')">Confirm Booking</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Previous Meetings</h3></div>
+          <div class="card-body">
+            <div class="announcement-item">
+              <div class="ann-dot" style="background:var(--success)"></div>
+              <div class="ann-body">
+                <div class="ann-title">Dec 8, 2024 — PTM Q2</div>
+                <div class="ann-meta">Ms. Veronica D'Souza (Class Teacher)</div>
+                <div class="ann-text">Discussed Riya's mid-term performance. Social Science needs more practice. Overall very positive.</div>
+              </div>
+            </div>
+            <div class="announcement-item">
+              <div class="ann-dot" style="background:var(--info)"></div>
+              <div class="ann-body">
+                <div class="ann-title">Sep 14, 2024 — PTM Q1</div>
+                <div class="ann-meta">Mr. Sharma (Mathematics)</div>
+                <div class="ann-text">Riya excels in Maths. Encouraged to join Math Olympiad team.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LEAVE APPLICATION ═══ -->
+    <div class="dash-page" id="page-leave" style="display:none;">
+      <div class="page-title"><h1>📄 Leave Application</h1></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Apply for Leave — Riya Arora</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Leave Type</label>
+              <select class="form-control"><option>Medical Leave</option><option>Family Function</option><option>Emergency</option><option>Other</option></select>
+            </div>
+            <div class="grid-2" style="gap:14px;">
+              <div class="form-group"><label class="form-label">From Date</label><input type="date" class="form-control" value="2025-02-20"></div>
+              <div class="form-group"><label class="form-label">To Date</label><input type="date" class="form-control" value="2025-02-21"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Reason</label><textarea class="form-control" rows="3" placeholder="Explain the reason for leave..."></textarea></div>
+            <div class="form-group"><label class="form-label">Upload Document (Optional)</label><input type="file" class="form-control"></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showToast('Leave application submitted!','success')">Submit Application</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Leave History</h3></div>
+          <div class="card-body">
+            <table class="table"><thead><tr><th>Period</th><th>Type</th><th>Days</th><th>Status</th></tr></thead><tbody>
+              <tr><td>Feb 13–14</td><td>Medical</td><td>2</td><td><span class="badge badge-success">Approved</span></td></tr>
+              <tr><td>Jan 22</td><td>Family</td><td>1</td><td><span class="badge badge-success">Approved</span></td></tr>
+              <tr><td>Dec 10–11</td><td>Other</td><td>2</td><td><span class="badge badge-danger">Rejected</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERIC PAGES -->
+    <div class="dash-page" id="page-homework" style="display:none;"><div class="page-title"><h1>📝 Homework Tracker</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Assignment</th><th>Subject</th><th>Due</th><th>Status</th></tr></thead><tbody><tr><td>Chapter 5 Exercises</td><td>Maths</td><td class="text-danger fw-600">Tomorrow</td><td><span class="badge badge-danger">Pending</span></td></tr><tr><td>English Essay</td><td>English</td><td>Feb 21</td><td><span class="badge badge-warning">In Progress</span></td></tr><tr><td>Science Lab Report</td><td>Science</td><td>Feb 23</td><td><span class="badge badge-info">Not Started</span></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-exams" style="display:none;"><div class="page-title"><h1>📋 Exam Schedule</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Date</th><th>Subject</th><th>Time</th><th>Venue</th></tr></thead><tbody><tr><td>Mar 10</td><td class="fw-600">Mathematics</td><td>9–12</td><td>Hall A</td></tr><tr><td>Mar 12</td><td class="fw-600">Science</td><td>9–12</td><td>Hall B</td></tr><tr><td>Mar 14</td><td class="fw-600">English</td><td>9–12</td><td>Hall A</td></tr><tr><td>Mar 17</td><td class="fw-600">Social Science</td><td>9–12</td><td>Hall C</td></tr><tr><td>Mar 19</td><td class="fw-600">Hindi</td><td>9–12</td><td>Hall B</td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-results" style="display:none;"><div class="page-title"><h1>🏆 Results & Report Cards</h1></div><div class="card"><div class="card-body"><div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--cream);border-radius:10px;"><div><div class="fw-600">Term 1 Report Card 2024–25</div><div class="text-muted text-sm">Issued: Dec 20, 2024 · Overall: 86.5% · Grade A1</div></div><button class="btn btn-gold btn-sm" onclick="showToast('Report downloaded!','success')">⬇ Download PDF</button></div></div></div></div>
+    <div class="dash-page" id="page-receipts" style="display:none;"><div class="page-title"><h1>🧾 Receipts</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Receipt No.</th><th>Date</th><th>Amount</th><th>Description</th><th>Action</th></tr></thead><tbody><tr><td>#RCP-0312</td><td>Oct 18, 2024</td><td>₹15,500</td><td>Q3 Fees</td><td><button class="btn btn-gold btn-sm" onclick="showToast('Receipt downloaded!','success')">⬇</button></td></tr><tr><td>#RCP-0245</td><td>Jul 12, 2024</td><td>₹15,500</td><td>Q2 Fees</td><td><button class="btn btn-gold btn-sm" onclick="showToast('Receipt downloaded!','success')">⬇</button></td></tr><tr><td>#RCP-0188</td><td>Apr 10, 2024</td><td>₹15,500</td><td>Q1 Fees</td><td><button class="btn btn-gold btn-sm" onclick="showToast('Receipt downloaded!','success')">⬇</button></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-messages" style="display:none;"><div class="page-title"><h1>💬 Messages</h1></div><div class="card"><div class="card-body"><div class="announcement-item"><div class="ann-dot" style="background:var(--danger)"></div><div class="ann-body"><div class="ann-title">Ms. Patel — Riya's English Essay</div><div class="ann-meta">Today · Unread</div><div class="ann-text">Dear Parent, Riya has submitted a wonderful essay. A few grammar points to work on at home...</div></div></div><div class="announcement-item"><div class="ann-dot" style="background:var(--info)"></div><div class="ann-body"><div class="ann-title">Admin — Q4 Fee Reminder</div><div class="ann-meta">Yesterday · Unread</div><div class="ann-text">This is a reminder that Q4 fees are now overdue. Please make payment at the earliest.</div></div></div></div></div></div>
+    <div class="dash-page" id="page-notices" style="display:none;"><div class="page-title"><h1>📢 Notices & Circulars</h1></div><div class="card"><div class="card-body"><div class="announcement-item"><div class="ann-dot" style="background:var(--danger)"></div><div class="ann-body"><div class="ann-title">Mid-Term Exam Circular 2025</div><div class="ann-meta">Admin · Feb 15, 2025</div><div class="ann-text">Mid-term exams will be held from March 10–20. Students must carry their admit cards.</div></div></div><div class="announcement-item"><div class="ann-dot" style="background:var(--success)"></div><div class="ann-body"><div class="ann-title">Annual Day Invitation — Feb 28</div><div class="ann-meta">Principal · Feb 12, 2025</div><div class="ann-text">We cordially invite all parents to our Annual Day celebration at the school auditorium.</div></div></div></div></div></div>
+    <div class="dash-page" id="page-events" style="display:none;"><div class="page-title"><h1>🎉 Events</h1></div><div class="card"><div class="card-body"><table class="table"><thead><tr><th>Event</th><th>Date</th><th>Open To</th><th>Status</th></tr></thead><tbody><tr><td class="fw-600">Annual Day 2025</td><td>Feb 28</td><td>All Families</td><td><span class="badge badge-success">Confirmed</span></td></tr><tr><td class="fw-600">Parent-Teacher Meet</td><td>Mar 2</td><td>Parents</td><td><span class="badge badge-warning">Book Slot</span></td></tr><tr><td class="fw-600">Science Exhibition</td><td>Mar 5</td><td>All Families</td><td><span class="badge badge-info">Open</span></td></tr></tbody></table></div></div></div>
+    <div class="dash-page" id="page-transport" style="display:none;"><div class="page-title"><h1>🚌 Transport</h1></div><div class="card"><div class="card-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;"><div><div class="text-xs text-muted mb-4">Bus Route</div><div class="fw-600">Route 4 — Sector 12</div></div><div><div class="text-xs text-muted mb-4">Bus Number</div><div class="fw-600">EA-Bus-07</div></div><div><div class="text-xs text-muted mb-4">Driver</div><div class="fw-600">Mr. Rajan Singh</div></div><div><div class="text-xs text-muted mb-4">Driver Contact</div><div class="fw-600">+91 98765 43210</div></div><div><div class="text-xs text-muted mb-4">Pickup Time</div><div class="fw-600">7:15 AM</div></div><div><div class="text-xs text-muted mb-4">Drop Time</div><div class="fw-600">2:30 PM</div></div></div></div></div></div>
+    <div class="dash-page" id="page-gallery" style="display:none;"><div class="page-title"><h1>🖼 Gallery</h1></div><div class="grid-3"><div class="card" style="text-align:center;padding:32px;"><div style="font-size:48px;margin-bottom:10px;">🎭</div><h3>Annual Day 2024</h3><div class="text-muted text-sm mt-4">84 Photos</div></div><div class="card" style="text-align:center;padding:32px;"><div style="font-size:48px;margin-bottom:10px;">⚽</div><h3>Sports Day 2024</h3><div class="text-muted text-sm mt-4">62 Photos</div></div><div class="card" style="text-align:center;padding:32px;"><div style="font-size:48px;margin-bottom:10px;">🔬</div><h3>Science Fair 2024</h3><div class="text-muted text-sm mt-4">45 Photos</div></div></div></div>
+    <div class="dash-page" id="page-profile" style="display:none;"><div class="page-title"><h1>👤 My Profile</h1></div><div class="card"><div class="card-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;"><div><div class="text-xs text-muted mb-4">Full Name</div><div class="fw-600">Mr. Ramesh Arora</div></div><div><div class="text-xs text-muted mb-4">Parent ID</div><div class="fw-600">PAR-2024-101</div></div><div><div class="text-xs text-muted mb-4">Mobile</div><div class="fw-600">+91 98765 43210</div></div><div><div class="text-xs text-muted mb-4">Email</div><div class="fw-600">ramesh.arora@email.com</div></div><div style="grid-column:span 2;"><div class="text-xs text-muted mb-4">Address</div><div class="fw-600">45, Greenway Colony, Sector 12, City — 110045</div></div></div><button class="btn btn-gold mt-16" onclick="showToast('Profile updated!','success')">✏ Edit Profile</button></div></div></div>
+
+  </div>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
